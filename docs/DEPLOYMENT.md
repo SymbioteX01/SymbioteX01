@@ -1,32 +1,14 @@
-# Deployment Guide
+# Deployment
 
-How to put SYMBIOTEX live on <https://github.com/SymbioteX01>.
+How to publish this profile and keep its generated assets fresh.
 
-GitHub shows a README on your profile only when it lives in a **public repository whose name is exactly your username**: `SymbioteX01`.
+## 1. The profile repository
 
-## 1. Create the profile repository
+GitHub shows a README on a profile only when it lives in a **public repository named exactly like the account**: `SymbioteX01`. The README must be at the repository root.
 
-1. Go to <https://github.com/new>.
-2. **Repository name:** `SymbioteX01` (exact spelling and capitalization; GitHub will show a note that this is a special repository).
-3. Set visibility to **Public**.
-4. Leave "Add a README" **unchecked** (this project already has one). Click **Create repository**.
-
-## 2. Upload the files
-
-Upload the **contents** of the `SymbioteX-Profile/` folder, not the folder itself. `README.md` must end up at the repository root.
-
-### Option A: GitHub website (no tools needed)
-
-1. Unzip `SymbioteX-Profile.zip`.
-2. In the new repository, click **uploading an existing file**.
-3. Open the unzipped `SymbioteX-Profile` folder, select everything inside it (`README.md`, `assets`, `docs`, `scripts`, `.github`, `profile.config.json`) and drag it into the browser. Folders are preserved when dragged in.
-4. If your file manager hides folders starting with a dot, the `.github` folder may not be selected. Enable "show hidden files" and drag it in as well. It must contain `workflows/snake.yml`.
-5. Commit directly to the `main` branch.
-
-### Option B: Git command line
+If the repository already exists, update it in place. If starting from scratch:
 
 ```bash
-cd SymbioteX-Profile
 git init -b main
 git add .
 git commit -m "feat: launch SYMBIOTEX profile"
@@ -34,56 +16,105 @@ git remote add origin https://github.com/SymbioteX01/SymbioteX01.git
 git push -u origin main
 ```
 
-## 3. Enable the contribution snake
+Do not rename the repository after publishing. The profile README depends on the exact name.
 
-The snake workflow commits a generated SVG back to the repository, so it needs write access:
+## 2. Enable the Actions
 
-1. Repository **Settings** > **Actions** > **General**.
-2. Under **Workflow permissions**, choose **Read and write permissions** and save.
-3. Open the **Actions** tab. If asked, click **I understand my workflows, go ahead and enable them**.
-4. Select **Generate Symbiote Snake** > **Run workflow**.
-5. When it finishes (about a minute), `assets/animations/contribution-snake.svg` is replaced by a snake built from your real contribution calendar. After that it refreshes daily at 03:17 UTC.
+The crawler and telemetry jobs commit their own output, so the workflow token needs write access.
 
-Until the first run, the README shows a neutral preview crawler on an empty grid (clearly labelled as a preview). It contains no contribution data.
+1. Open **Settings → Actions → General**.
+2. Under **Workflow permissions**, select **Read and write permissions**.
+3. Save.
+4. Open the **Actions** tab and enable the workflows if GitHub asks for confirmation.
 
-If the run fails:
+The repository contains three jobs:
 
-| Symptom | Fix |
-|---|---|
-| `Permission denied` / `403` on push | Step 3.2 was skipped. Set **Read and write permissions**. |
-| `Platane/snk` step errors on the colour parameters | The query string in `snake.yml` follows the snk v3 documentation at the time of writing. Check <https://github.com/Platane/snk> for current option names, or delete everything after `snake.svg` to use the default palette. |
-| Workflow never appears | `.github/workflows/snake.yml` was not uploaded. Re-add the hidden `.github` folder. |
+| Workflow | Trigger | What it changes |
+|---|---|---|
+| `snake.yml` | Daily at 03:17 UTC + manual | `assets/animations/snake-dark.svg`, `snake-light.svg` |
+| `telemetry.yml` | Daily at 03:37 UTC + manual | `data/telemetry.json`, `assets/graphics/telemetry.svg` |
+| `validate.yml` | Push, pull request, manual | Nothing; fails on broken paths, unsafe SVG, invalid data or workflow mistakes |
 
-## 4. Fill in the pending items
+Run the two refresh jobs once manually after the first push:
 
-LinkedIn, email, project repository links, project tech stacks and the achievements log are intentionally left as placeholders until you confirm the real values. See `docs/CUSTOMIZATION.md`, section "Filling in placeholders".
+**Actions → Refresh contribution crawler → Run workflow**  
+**Actions → Refresh public telemetry → Run workflow**
 
-Quick version: open `profile.config.json`, fill in what is true, then run:
+Commits pushed with the automatic `GITHUB_TOKEN` do not trigger other workflows. That is intentional: it prevents a refresh loop. Run validation locally before pushing, or trigger it manually after a refresh if you want a second check.
+
+## 3. Repository social preview
+
+GitHub does not read a social preview from the repository automatically. Upload it once:
+
+**Settings → General → Social preview → Edit → Upload an image**
+
+Use `assets/social/preview.png` (1280 × 640). If the hero changes, regenerate both the preview and the optional GIF:
 
 ```bash
-python scripts/configure.py --check   # shows what is still pending
-python scripts/configure.py           # applies your values to README.md
+python scripts/render_media.py
+python scripts/render_media.py --gif
 ```
 
-Commit the updated `README.md`.
+The GIF is only for social posts, slides and chat. The README deliberately uses the sharper, smaller SVG.
 
-## 5. Verify
+## 4. Local build
 
-Open <https://github.com/SymbioteX01> in a private window (so you see what visitors see) and check:
+Requirements: Python 3.12+ and, for visual QA, Chrome or Edge, or a Playwright Chromium install. From the repository root:
 
-- [ ] Banner, terminal, dossier card and project file headers all render and animate.
-- [ ] Stats cards load. If one shows a broken image, wait a minute and refresh; the free services can be rate-limited.
-- [ ] GitHub and Portfolio buttons open the right pages.
-- [ ] The footer animation shows at the bottom.
+```bash
+python -m pip install -r scripts/requirements-dev.txt
+python -m scripts.build.render_brand
+python -m scripts.build.render_sections
+python scripts/telemetry.py --offline
+python scripts/preview_assets.py
+python scripts/validate_profile.py
+```
 
-GitHub caches images aggressively through its proxy, so changes to an SVG can take a few minutes to appear.
+`scripts/requirements-dev.txt` includes Pillow and Playwright for local raster exports. The scheduled workflows install only `scripts/requirements.txt` (fontTools and PyYAML), so CI stays light.
 
-## Stats cards for private contributions
+Preview screenshots are written to `tmp/previews/`, which is git-ignored.
 
-The stats cards only count what GitHub exposes publicly. To include private contributions, enable **Contributions** > **Include private contributions on my profile** in your GitHub profile settings. No tokens are required for this project's setup.
+## 5. Verify the live profile
 
-## Known limits
+Open <https://github.com/SymbioteX01> in a private window.
 
-- **Animations are always on.** SVG animation inside an `<img>` cannot read the visitor's reduced-motion preference. If that matters to you, replace `assets/banner.svg` with a still export or remove the animated assets from the README.
-- **Fonts.** SVG text uses a monospace system-font stack (SF Mono, Consolas, Liberation Mono, Menlo, DejaVu Sans Mono). Spacing is stable, but letterforms differ slightly per operating system. The `SYMBIOTEX` wordmark is drawn as vector paths and looks identical everywhere.
-- **No JavaScript.** GitHub strips scripts, iframes and CSS from READMEs. Everything here uses plain Markdown, GitHub-safe HTML, SVG and a GIF.
+- [ ] The hero, field note, constellation, three specimen plates, telemetry card, crawler and signature all render.
+- [ ] The header links jump to the right sections.
+- [ ] Both Ayushverse links open the live site; NetPulse and GlucoGuard open their repositories.
+- [ ] The email link opens a compose window.
+- [ ] The light and dark variants of the crawler both load when the OS theme changes.
+- [ ] No external badge or stat card requests appear in the browser network panel.
+- [ ] The evidence log matches the live certificate archive.
+
+GitHub caches README images through its proxy. A file changed by a workflow may keep showing the previous version for a while. Confirm the new SVG is committed before assuming the render is broken.
+
+## 6. Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A refresh job fails with `403` while pushing | Workflow token is read-only | Enable **Read and write permissions**, rerun |
+| Workflow never runs on schedule | Workflow is not on the default branch, or Actions are disabled | Merge to `main`; enable Actions |
+| Snake still shows the fallback | The crawler job has not completed, or GitHub is caching the old image | Run `snake.yml`, confirm both SVGs were committed, wait for cache |
+| Telemetry card shows older counts | Scheduled refresh is delayed, or the API fell back to the checked-in snapshot | Run `telemetry.yml` manually; check the job log |
+| Build fails with a missing font | `scripts/fonts/` was not committed | Restore the three `.ttf` files and the OFL licence texts |
+| Validation reports a missing asset | A README image path was renamed or deleted | Re-render or update the README path |
+| `python` is not found | Python is not on `PATH` | Install Python 3.12+ or use the `py` launcher |
+
+## 7. Known limits
+
+- **Scheduled runs are best effort.** GitHub can delay cron jobs during high load. Treat the timestamps inside the assets as the truth, not the cron expression.
+- **Telemetry is public-only by design.** Private contributions are never requested or displayed.
+- **The crawler follows the profile's contribution settings.** If private contribution counts are enabled on the GitHub profile, the upstream Action may include their anonymised totals. The custom telemetry card will not.
+- **SVG motion cannot respect reduced-motion inside an `<img>`.** Use `assets/logo/symbiotex-sigil-static.svg` in contexts that require stillness.
+- **GitHub sanitises README HTML.** No scripts, iframes, external CSS or event handlers are used.
+- **Interface labels use a system monospace stack.** Exact letterforms vary slightly by platform; the display wordmarks are outlines and do not.
+- **Image proxy caching can outlast a workflow run.** This is normal.
+- **The profile is intentionally static HTML.** Counts and project details change only when a generator or the README is updated, never at page load.
+
+## 8. Security notes
+
+- No personal access token is stored in the repository.
+- The workflows use the ephemeral `GITHUB_TOKEN` with the narrowest permission needed.
+- Workflow actions are referenced by major version tags (`actions/checkout@v4`, `actions/setup-python@v5`, `Platane/snk/svg-only@v3`).
+- The validator rejects scripts, external references and event handlers in the hand-built SVGs.
+- No private or sensitive project data is featured.

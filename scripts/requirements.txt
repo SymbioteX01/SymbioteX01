@@ -1,0 +1,4 @@
+# Build-time dependencies for asset rendering, telemetry and validation.
+# Nothing here is loaded by the README at runtime.
+fonttools>=4.47,<5
+PyYAML>=6.0,<7

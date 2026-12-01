@@ -1,105 +1,158 @@
-# Customization Guide
+# Customisation
 
-## Filling in placeholders
+The visual system is generated, not hand-edited. Change the source, rerender, then validate.
 
-Everything that needs your confirmation sits between marker comments in `README.md`, for example
-`<!--@P1_REPO-->…<!--/@P1_REPO-->`. You never edit those by hand: put your values in `profile.config.json` and run the script.
+## Quick start
 
-```json
+```bash
+python -m pip install -r scripts/requirements-dev.txt
+python -m scripts.build.render_brand
+python -m scripts.build.render_sections
+python scripts/telemetry.py --offline
+python scripts/preview_assets.py
+python scripts/validate_profile.py
+```
+
+`render_brand` rebuilds the hero, sigil, divider and signature. `render_sections` rebuilds the field note, constellation, specimen plates, telemetry card and local crawler fallbacks. `telemetry.py --offline` re-renders the card from the checked-in snapshot without touching the network.
+
+Preview PNGs land in `tmp/previews/` for a fast visual check. Open them at full size; the SVG labels are small by design.
+
+## Change the palette
+
+Edit the tokens in `scripts/build/palette.py`:
+
+```python
+BLACK = "#000000"
+DEEP = "#8B0000"
+RED = "#E50914"
+SILVER = "#C0C0C0"
+WHITE = "#F7F8FA"
+```
+
+Then rebuild every generated asset. The raster exports need a second pass:
+
+```bash
+python -m scripts.build.render_brand
+python -m scripts.build.render_sections
+python scripts/telemetry.py --offline
+python scripts/render_media.py --gif
+```
+
+The snake colours live in two places: the `color_snake` / `color_dots` query strings in `.github/workflows/snake.yml`, and `_snake_palette()` in `scripts/build/render_sections.py` for the fallback. Keep them aligned.
+
+## Change the words
+
+| Copy | Source |
+|---|---|
+| Hero eyebrow, wordmark, subtitle, footer labels | `scripts/build/render_brand.py` → `build_hero()` |
+| Field-note headline and labels | `scripts/build/render_sections.py` → `build_neural_field()` |
+| Constellation title, disciplines, tool names | `scripts/build/render_sections.py` → `build_constellation()` |
+| Project plates | `PROJECTS` in `scripts/build/render_sections.py` |
+| Telemetry headings and annotations | `build_telemetry()` / `render_telemetry()` |
+| Crawler labels | `build_snake()` |
+| Signature | `build_signature()` |
+| README prose and evidence | `README.md` |
+
+The display fonts are converted to outlines, so the text is not searchable inside the generated SVG. Keep the source strings as the canonical copy.
+
+## Replace a display font
+
+1. Add the `.ttf` and its OFL licence under `scripts/fonts/`.
+2. Update the path or axes in `scripts/build/typography.py`.
+3. Adjust the size and tracking at the call site; outlines do not reflow automatically.
+4. Rerender and inspect the preview at full size.
+5. Add the new font and licence to `docs/ASSET-CREDITS.md`.
+
+Do not leave a font reference as a runtime `<link>` or `@import`. The profile must render without network font requests.
+
+Small labels use the `MONO` system stack. Changing that stack changes every label at once; test on Windows, macOS and Linux if you care about exact spacing.
+
+## Update the verified content
+
+### Telemetry
+
+`scripts/telemetry.py` defaults to `SymbioteX01`. To use another account, change `USER` and run:
+
+```bash
+python scripts/telemetry.py
+```
+
+The script reads the public profile, public repositories, language byte totals and the contribution calendar. It keeps the last complete language totals if GitHub rate-limits the unauthenticated language endpoint. In Actions the job token avoids that limit.
+
+Run `python scripts/telemetry.py --no-render` to refresh only `data/telemetry.json`. Run `--offline` to rebuild the SVG from the checked-in snapshot without a network call.
+
+### Projects
+
+Edit `PROJECTS` in `scripts/build/render_sections.py`:
+
+```python
 {
-  "linkedin_url": "https://www.linkedin.com/in/your-real-id",
-  "email": "you@example.com",
-  "projects": {
-    "campus-club-hub": {
-      "repo": "https://github.com/SymbioteX01/campus-club-hub",
-      "stack": ["React", "Firebase"],
-      "status": "In development"
-    }
-  },
-  "log": {
-    "certifications": ["Certificate name, issuer, year"],
-    "hackathons": ["Event name, year, outcome"]
-  }
+    "slug": "name",          # assets/projects/name.svg
+    "index": "04",
+    "title": "NAME",
+    "kind": "CATEGORY / FORM",
+    "status": "PUBLIC REPO / ...",
+    "stack": "TOOL · TOOL · TOOL",
+    "note": "ONE SHORT LINE.",
+    "glyph": "orbit",        # orbit, pulse or glucose
 }
 ```
 
-(The values above are examples of the format only. Use your own verified details.)
+Then add the matching README block and link. Rules:
+
+- Link only a public repository or a live URL you have opened yourself.
+- Do not add a project while its repository is private or unconfirmed.
+- Keep personal data out of specimen plates. `SIH_Research_Material` is deliberately excluded because it contains face data.
+- Put medical disclaimers directly beside any health project.
+- Delete the old plate if the project is removed.
+
+### Evidence
+
+The evidence table is plain Markdown. Add only records with a certificate, transcript, public post or other checkable source. Do not add expected graduation dates, invented metrics or participation claims you cannot support.
+
+### Contact
+
+Update the links in the **Connection** section of `README.md`. The current verified destinations are GitHub, Ayushverse and the public email. Add LinkedIn only after the exact profile URL has been opened and confirmed.
+
+## Regenerate the social preview
 
 ```bash
-python scripts/configure.py --check   # list what is still a placeholder
-python scripts/configure.py           # write your values into README.md
+python scripts/render_media.py          # assets/social/preview.png
+python scripts/render_media.py --gif    # assets/banner/hero.gif
 ```
 
-Rules of the script:
+The social preview is a separate upload in repository settings. It is not controlled by README Markdown.
 
-- An empty value keeps the placeholder, so you can fill things in gradually.
-- It only rewrites text inside the markers and is safe to re-run.
-- `stack` entries that match a known technology (for example `Python`, `React`, `Firebase`, `TensorFlow`) get its logo. Other names appear as plain text badges.
-- `status` appears only if you provide it. Leave it empty unless it is verified.
-- Entries under `log` are listed under the matching Clearance Log row. `technical_learning` is added beneath the existing education line.
+## Change the crawler
 
-| Marker | What it controls |
-|---|---|
-| `LINKEDIN`, `EMAIL` | Contact buttons (shown as "NOT CONFIGURED" until set) |
-| `P1_…` to `P5_…` | Project 1 to 5: `STACK`, `REPO`, `STATUS` |
-| `A_CERT`, `A_LEARN`, `A_INTERN`, `A_MILE`, `A_HACK` | Clearance Log rows |
+The daily job writes both theme variants through [Platane/snk](https://github.com/Platane/snk):
 
-Project order: 1 Campus Club Hub, 2 NetSage AI, 3 NetPulse, 4 HypoGuard / GlucoGuard AI, 5 SafeBite.
+```yaml
+outputs: |
+  assets/animations/snake-dark.svg?palette=github-dark&color_snake=%23E50914
+  assets/animations/snake-light.svg?palette=github-light&color_snake=%238B0000
+```
 
-If you would rather not show an empty Clearance Log row (for example Internship), delete that whole `<tr>…</tr>` line from `README.md`.
-
-## Palette
-
-All assets share one palette. To retheme, find and replace the hex values across `assets/**/*.svg` and in the stat-card URLs in `README.md` (colours there are written without `#`).
-
-| Role | Hex |
-|---|---|
-| Background | `#000000`, panels `#050505` / `#0A0A0A` |
-| Blood red (primary accent) | `#E10600` |
-| Hot red (pulses, highlights) | `#FF2A1A` |
-| Metallic silver (body text) | `#C9CDD2` |
-| White highlight | `#F2F4F6` |
-| Dim label grey | `#6B7078` |
-| Borders | `#2A2A2A` |
-
-## Editing text inside SVGs
-
-Open any SVG in a text editor and search for the visible words.
-
-- **Dossier fields:** `assets/identity-card.svg`. Each row is a `LABEL` text plus a value text. Keep values under about 42 characters or they will run past the right edge.
-- **Terminal lines:** `assets/terminal.svg` is generated with timed reveals, so edit it through the generator described below rather than by hand.
-- **Project file titles:** `assets/projects/file-01.svg` to `file-05.svg`.
-- **Banner name line:** `assets/banner.svg`, near the bottom of the file (`S Y M B I O T E X // A Y U S H …`).
-
-## Regenerating all assets
-
-The SVGs and the GIF were produced by small Python scripts. They are included in `scripts/build/` so you can change copy or colours and rebuild.
+To change the dot ramp, add a five-colour `color_dots` list. To change the schedule, edit the cron expression. To rebuild the local fallback instead of waiting for Actions:
 
 ```bash
-pip install pillow numpy
-python scripts/build/build_svgs.py     # all SVG assets
-python scripts/build/build_gif.py      # assets/banner.gif
-python scripts/build/build_readme.py   # README.md, configure.py, workflow
+python -m scripts.build.render_sections
 ```
 
-Note that `build_readme.py` regenerates `README.md` from its template. Run it **before** `scripts/configure.py`, not after.
+The fallback is honestly labelled as a snapshot. The Action overwrites it on the next successful run.
 
-The generators write into the repository root automatically (two folders above `scripts/build/`). The GIF script needs the DejaVu Sans Mono font (present on most Linux systems); edit the `FONT` paths at the top of `build_gif.py` for macOS or Windows.
+## Before every commit
 
-## Using `banner.gif`
-
-The README uses the lighter, sharper `assets/banner.svg`. `assets/banner.gif` is the same banner rendered as an animated GIF (960 × 320, about 1 MB). Use it where SVG is not accepted: the repository social preview (Settings > General > Social preview, which needs a PNG or JPG, so export one frame), LinkedIn, Discord, slides, or as a drop-in replacement if SVG ever misbehaves:
-
-```html
-<img src="assets/banner.gif" alt="SYMBIOTEX — WE ARE VENOM." width="100%">
+```bash
+python scripts/validate_profile.py
 ```
 
-## Stats services
+The validator checks:
 
-| Card | URL base | Customise with |
-|---|---|---|
-| Stats and languages | `github-readme-stats.vercel.app` | Parameters documented at <https://github.com/anuraghazra/github-readme-stats> |
-| Streak | `streak-stats.demolab.com` | <https://github.com/DenverCoder1/github-readme-streak-stats> |
-| Activity graph | `github-readme-activity-graph.vercel.app` | <https://github.com/Ashutosh00710/github-readme-activity-graph> |
-
-If a card is unreliable for you, delete its `<img>` line. Nothing else depends on it.
+- every local README asset exists and stays within the size budget;
+- no external badge or stat-card URLs remain;
+- SVGs contain no scripts, event handlers or external references;
+- internal anchors and external destinations are allowed;
+- telemetry counts agree with the calendar;
+- workflows are valid YAML with the expected permissions and triggers;
+- obsolete files and unverified project names are not referenced.

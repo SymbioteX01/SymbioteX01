@@ -1,0 +1,44 @@
+name: Refresh contribution crawler
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-crawler
+  cancel-in-progress: true
+
+jobs:
+  crawler:
+    name: Generate theme-aware snake SVGs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@v4
+
+      - name: Generate the crawler from public contributions
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/animations/snake-dark.svg?palette=github-dark&color_snake=%23E50914&color_dots=%23111114,%233A0005,%2369070D,%23A80008,%23E50914
+            assets/animations/snake-light.svg?palette=github-light&color_snake=%238B0000&color_dots=%23EBEDF0,%23FFD7D2,%23FF9E96,%23E5484D,%238B0000
+
+      - name: Commit the refreshed crawler
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/animations/snake-dark.svg assets/animations/snake-light.svg
+          if git diff --cached --quiet; then
+            echo "The crawler is already current."
+          else
+            git commit -m "chore(crawler): refresh contribution snake"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

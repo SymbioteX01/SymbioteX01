@@ -1,0 +1,18 @@
+# Python build artefacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local visual QA output
+tmp/
+*-audit.png
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
