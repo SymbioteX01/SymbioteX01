@@ -2,11 +2,35 @@
   "source": "github-rest",
   "user": "SymbioteX01",
   "name": "Symbiote X",
-  "public_repos": 6,
+  "public_repos": 7,
   "followers": 0,
   "following": 0,
   "profile_url": "https://github.com/SymbioteX01",
   "repos": [
+    {
+      "name": "SymbioteX01",
+      "description": "",
+      "url": "https://github.com/SymbioteX01/SymbioteX01",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-12-02T05:18:00Z",
+      "license": "",
+      "archived": false
+    },
+    {
+      "name": "AirScope-Lab",
+      "description": "Independent open-source air-quality data quality, statistical anomaly screening, and reproducible research workbench powered by OpenAQ API v3.",
+      "url": "https://github.com/SymbioteX01/AirScope-Lab",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushed_at": "2026-12-01T23:56:12Z",
+      "license": "NOASSERTION",
+      "archived": false
+    },
     {
       "name": "ayushverse_part-2",
       "description": "",
@@ -66,28 +90,18 @@
       "pushed_at": "2026-11-22T21:14:20Z",
       "license": "",
       "archived": false
-    },
-    {
-      "name": "SymbioteX01",
-      "description": "",
-      "url": "https://github.com/SymbioteX01/SymbioteX01",
-      "homepage": "",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "pushed_at": "2026-11-10T13:25:58Z",
-      "license": "",
-      "archived": false
     }
   ],
   "languages": {
-    "HTML": 709668,
-    "CSS": 215031,
-    "JavaScript": 924361,
-    "Python": 60632,
+    "Python": 516819,
+    "TypeScript": 244933,
+    "Dockerfile": 1163,
+    "CSS": 271324,
+    "JavaScript": 954018,
+    "HTML": 965800,
     "Batchfile": 489
   },
-  "calendar_source": "public-html",
+  "calendar_source": "graphql",
   "calendar": [
     {
       "date": "2025-11-30",
@@ -1782,7 +1796,7 @@
     {
       "date": "2026-11-03",
       "count": 5,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-11-04",
@@ -1807,17 +1821,17 @@
     {
       "date": "2026-11-08",
       "count": 4,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-11-09",
       "count": 4,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-11-10",
       "count": 7,
-      "level": 4
+      "level": 3
     },
     {
       "date": "2026-11-11",
@@ -1847,7 +1861,7 @@
     {
       "date": "2026-11-16",
       "count": 2,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-11-17",
@@ -1882,7 +1896,7 @@
     {
       "date": "2026-11-23",
       "count": 4,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-11-24",
@@ -1921,25 +1935,29 @@
     },
     {
       "date": "2026-12-01",
-      "count": 5,
+      "count": 6,
       "level": 3
+    },
+    {
+      "date": "2026-12-02",
+      "count": 10,
+      "level": 4
     }
   ],
-  "contributions": 43,
-  "active_days": 13,
-  "tracked_days": 367,
+  "contributions": 54,
+  "active_days": 14,
+  "tracked_days": 368,
   "levels": {
     "0": 354,
-    "1": 3,
-    "2": 4,
-    "3": 5,
+    "1": 4,
+    "2": 7,
+    "3": 2,
     "4": 1
   },
   "window": {
     "since": "2025-11-30",
-    "until": "2026-12-01"
+    "until": "2026-12-02"
   },
-  "generated_at": "2026-12-01T19:51:19+00:00",
-  "scope": "public contributions only",
-  "languages_source": "github-rest"
+  "generated_at": "2026-12-02T05:44:56+00:00",
+  "scope": "public contributions only"
 }
