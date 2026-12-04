@@ -1,0 +1,5 @@
+# Build-time dependencies for the organic motion engine.
+# These are never loaded by the README at runtime.
+-r requirements.txt
+Pillow>=10,<13
+playwright>=1.55,<2
