@@ -28,19 +28,39 @@ I learn by building. A campus problem, a slow network, a daily health routine: e
 
 ## Organic motion
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/banner-organic-still.svg">
-  <img src="assets/motion/banner-organic.svg" alt="An animated black symbiote banner: a crimson eye, silver-rimmed tendons and tendrils that grow, sway and retract around the SYMBIOTEX wordmark." width="100%">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/banner-organic-still.svg">
+    <img src="assets/motion/banner-organic.svg" alt="An animated black symbiote banner: a crimson eye, silver-rimmed tendons and tendrils that grow, sway and retract around the SYMBIOTEX wordmark." width="100%">
+  </picture>
+</p>
 
-A deterministic, build-time organic motion engine: fixed-topology path morphs, SMIL only, no runtime JavaScript. The banner above is the flagship loop. The other studies are linked rather than embedded.
+<p align="center"><sub><b>01 / ORGANIC MOTION ENGINE</b> — the flagship loop. A crimson eye, silver tendons and the chrome wordmark. <a href="assets/motion/banner-organic-still.svg">STILL SVG</a></sub></p>
 
-| STUDY | MOTION | STILL | GIF |
-|---|---|---|---|
-| Tendril growth | [SVG](assets/motion/tendril-growth.svg) | [still](assets/motion/tendril-growth-still.svg) | [GIF](assets/motion/tendril-growth.gif) |
-| Neural network | [SVG](assets/motion/neural-network.svg) | [still](assets/motion/neural-network-still.svg) | [GIF](assets/motion/neural-network.gif) |
+Three loops from one deterministic build: fixed-topology path morphs, SMIL for the vector banner, frame-accurate GIF exports for the studies. No runtime JavaScript, no external assets.
 
-[Engine architecture, build commands, validation and reduced-motion notes →](docs/MOTION.md)
+<table align="center" width="100%">
+  <tr>
+    <td width="46%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/tendril-growth-still.svg">
+        <img src="assets/motion/tendril-growth.gif" alt="Animated tendril growth study: a silver-rimmed crimson tendril grows, holds and retracts across a black field." width="100%">
+      </picture>
+      <br>
+      <sub><b>02 / TENDRIL GROWTH</b><br>Seven keys. Grow, hold, retract.<br><a href="assets/motion/tendril-growth-still.svg">STILL SVG</a> · <a href="assets/motion/tendril-growth.svg">MOTION SVG</a></sub>
+    </td>
+    <td width="54%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/neural-network-still.svg">
+        <img src="assets/motion/neural-network.gif" alt="Animated neural network study: silver nodes and crimson signal lines pulse across a black field." width="100%">
+      </picture>
+      <br>
+      <sub><b>03 / NEURAL NETWORK</b><br>46 nodes. 68 edges. 14 travelling pulses.<br><a href="assets/motion/neural-network-still.svg">STILL SVG</a> · <a href="assets/motion/neural-network.svg">MOTION SVG</a></sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>DETERMINISTIC BUILD-TIME MOTION · <a href="docs/MOTION.md">ENGINE ARCHITECTURE, BUILD AND VALIDATION →</a></sub></p>
 
 ## Technical arsenal
 
