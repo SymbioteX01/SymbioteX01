@@ -26,6 +26,22 @@ I learn by building. A campus problem, a slow network, a daily health routine: e
 
 <img src="assets/animations/neural-field.svg" alt="An animated neural field: a web of silver nodes and crimson signal lines beside the words Curiosity is the interface." width="100%">
 
+## Organic motion
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/motion/banner-organic-still.svg">
+  <img src="assets/motion/banner-organic.svg" alt="An animated black symbiote banner: a crimson eye, silver-rimmed tendons and tendrils that grow, sway and retract around the SYMBIOTEX wordmark." width="100%">
+</picture>
+
+A deterministic, build-time organic motion engine: fixed-topology path morphs, SMIL only, no runtime JavaScript. The banner above is the flagship loop. The other studies are linked rather than embedded.
+
+| STUDY | MOTION | STILL | GIF |
+|---|---|---|---|
+| Tendril growth | [SVG](assets/motion/tendril-growth.svg) | [still](assets/motion/tendril-growth-still.svg) | [GIF](assets/motion/tendril-growth.gif) |
+| Neural network | [SVG](assets/motion/neural-network.svg) | [still](assets/motion/neural-network-still.svg) | [GIF](assets/motion/neural-network.gif) |
+
+[Engine architecture, build commands, validation and reduced-motion notes →](docs/MOTION.md)
+
 ## Technical arsenal
 
 <img src="assets/graphics/constellation.svg" alt="A technical constellation mapping nineteen tools across programming, interface, intelligence, data and instrument disciplines around a crimson core." width="100%">
