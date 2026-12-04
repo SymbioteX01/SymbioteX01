@@ -1,0 +1,145 @@
+{
+  "engine": "SYMBIOTEX organic motion engine",
+  "generated_by": "scripts/animation/build.py",
+  "scenes": {
+    "banner-organic": {
+      "duration": 6.4,
+      "files": {
+        "animated": {
+          "bytes": 110095,
+          "ids": 69,
+          "path": "assets/motion/banner-organic.svg",
+          "paths": 87,
+          "sha256": "977ce48f3326b5a37d7f09a7dc03f2e17d4f631198339960b0ebfb790776b35d",
+          "smil": 23,
+          "uses": 92
+        },
+        "gif": {
+          "bytes": 116902,
+          "duration_ms": 80,
+          "frames": 80,
+          "height": 280,
+          "loop": 0,
+          "path": "assets/motion/banner-organic.gif",
+          "sha256": "ba6acaf55257d12c1a53b86b874aff2c1ea27fd44389b119126d394efa2d4df8",
+          "width": 800
+        },
+        "still": {
+          "bytes": 93175,
+          "ids": 69,
+          "path": "assets/motion/banner-organic-still.svg",
+          "paths": 87,
+          "sha256": "0ca87bfb11a5197ecc577e400014a639c15647469b8c460b826bc8f4eeadce05",
+          "smil": 0,
+          "uses": 92
+        }
+      },
+      "fps": 12.5,
+      "frame_count": 80,
+      "frame_duration_ms": 80,
+      "freeze_phase": 0.5,
+      "gif_height": 280,
+      "gif_width": 800,
+      "height": 560,
+      "seed": "SX-ORGANIC-BANNER-V1",
+      "title": "SYMBIOTEX organic motion banner",
+      "width": 1600
+    },
+    "neural-network": {
+      "duration": 7.2,
+      "files": {
+        "animated": {
+          "bytes": 49278,
+          "ids": 16,
+          "path": "assets/motion/neural-network.svg",
+          "paths": 143,
+          "sha256": "8d0c409e76e74557272d285f713672fd4726623c5b91d30a559a585a5748671c",
+          "smil": 55,
+          "uses": 0
+        },
+        "gif": {
+          "bytes": 177612,
+          "duration_ms": 80,
+          "frames": 90,
+          "height": 413,
+          "loop": 0,
+          "path": "assets/motion/neural-network.gif",
+          "sha256": "5d9d012646c5af03d51bfc4c3fdd38bca7d7fbfc190c52d0e8fe52ea21a53887",
+          "width": 800
+        },
+        "still": {
+          "bytes": 40973,
+          "ids": 16,
+          "path": "assets/motion/neural-network-still.svg",
+          "paths": 143,
+          "sha256": "18781c5a6758b123cf1d74a00b052c272f8acde1311caa5ab04d76db1181bb97",
+          "smil": 0,
+          "uses": 0
+        }
+      },
+      "fps": 12.5,
+      "frame_count": 90,
+      "frame_duration_ms": 80,
+      "freeze_phase": 0.5,
+      "gif_height": 413,
+      "gif_width": 800,
+      "height": 620,
+      "seed": "SX-NEURAL-FIELD-V1",
+      "title": "SYMBIOTEX neural field",
+      "width": 1200
+    },
+    "tendril-growth": {
+      "duration": 7.2,
+      "files": {
+        "animated": {
+          "bytes": 106605,
+          "ids": 44,
+          "path": "assets/motion/tendril-growth.svg",
+          "paths": 45,
+          "sha256": "727dd608bd6b74601859a7176834af084e70d42d7a4c155b208e1b322f0589fe",
+          "smil": 29,
+          "uses": 46
+        },
+        "gif": {
+          "bytes": 356437,
+          "duration_ms": 80,
+          "frames": 90,
+          "height": 480,
+          "loop": 0,
+          "path": "assets/motion/tendril-growth.gif",
+          "sha256": "4ce2706380ca2594ba855970107d92e8ce6dfe27f3031ab9451b0d6980c1d0d9",
+          "width": 800
+        },
+        "still": {
+          "bytes": 43822,
+          "ids": 44,
+          "path": "assets/motion/tendril-growth-still.svg",
+          "paths": 45,
+          "sha256": "158c3fd2f6bf5e434236a239381a6fc40824d7f3db77aa3a318c75a956df5bb6",
+          "smil": 0,
+          "uses": 46
+        }
+      },
+      "fps": 12.5,
+      "frame_count": 90,
+      "frame_duration_ms": 80,
+      "freeze_phase": 0.5,
+      "gif_height": 480,
+      "gif_width": 800,
+      "height": 600,
+      "seed": "SX-TENDRIL-GROWTH-V1",
+      "title": "SYMBIOTEX tendril growth study",
+      "width": 1000
+    }
+  },
+  "schema": 1,
+  "sigil": {
+    "bytes": 63490,
+    "ids": 19,
+    "path": "assets/logo/symbiotex-sigil-still.svg",
+    "paths": 66,
+    "sha256": "6fde74e28fed77b5e7174c65e09bf39fa58293226d21b5781b4848f38be5559f",
+    "smil": 0,
+    "uses": 9
+  }
+}
