@@ -1,0 +1,93 @@
+{
+  "chromium": "140.0.7339.16",
+  "platform": "linux",
+  "playwright": "1.55.0",
+  "python": "3.12.3",
+  "render_width": 800,
+  "scenes": {
+    "banner-organic": {
+      "renders": {
+        "animated-freeze": {
+          "file": "banner-organic-animated-freeze.png",
+          "height": 280,
+          "sha256": "630226d0ccb91c2bf08a46db69c1523fd0c4d151cb28011126ac25c86b6d8e8d",
+          "width": 800
+        },
+        "animated-mid": {
+          "file": "banner-organic-animated-mid.png",
+          "height": 280,
+          "sha256": "a6f0f7af1b25f8dae66af60e858df3347c97acba82d26404b8f6f876376627c5",
+          "width": 800
+        },
+        "still": {
+          "file": "banner-organic-still.png",
+          "height": 280,
+          "sha256": "4eec8bcb0e4d4791572eae65044fcd11dc48b53a4b1668e619acb9766522a6a1",
+          "width": 800
+        }
+      },
+      "source_sha256": {
+        "animated": "977ce48f3326b5a37d7f09a7dc03f2e17d4f631198339960b0ebfb790776b35d",
+        "still": "0ca87bfb11a5197ecc577e400014a639c15647469b8c460b826bc8f4eeadce05"
+      }
+    },
+    "neural-network": {
+      "renders": {
+        "animated-freeze": {
+          "file": "neural-network-animated-freeze.png",
+          "height": 413,
+          "sha256": "32e8d9d14c4bd6399ba8b40cdcfc012abf3a0aa6f233ad67e8046c9ad35d88ba",
+          "width": 800
+        },
+        "animated-mid": {
+          "file": "neural-network-animated-mid.png",
+          "height": 413,
+          "sha256": "23d924f19e7511f95303f56736d0039bc682c6557389c3a0c67d74273460b6f7",
+          "width": 800
+        },
+        "still": {
+          "file": "neural-network-still.png",
+          "height": 413,
+          "sha256": "f7d9d33c3cec281d915f389fdd204a667306551f8f686e616636c1cbc7aa1e92",
+          "width": 800
+        }
+      },
+      "source_sha256": {
+        "animated": "8d0c409e76e74557272d285f713672fd4726623c5b91d30a559a585a5748671c",
+        "still": "18781c5a6758b123cf1d74a00b052c272f8acde1311caa5ab04d76db1181bb97"
+      }
+    },
+    "tendril-growth": {
+      "renders": {
+        "animated-freeze": {
+          "file": "tendril-growth-animated-freeze.png",
+          "height": 480,
+          "sha256": "08393f7afab2f6f441a5480fd403ffed6e0da4fa320b6d4631cd10ca22b17975",
+          "width": 800
+        },
+        "animated-mid": {
+          "file": "tendril-growth-animated-mid.png",
+          "height": 480,
+          "sha256": "23103b9c27e87ab233ebf94ab15308571e5c678ed6f01c7a8941540bcf91dc0e",
+          "width": 800
+        },
+        "still": {
+          "file": "tendril-growth-still.png",
+          "height": 480,
+          "sha256": "9cf2ad967951efe997d044bd3c629e6555eed15376e34b5735ee907488c607ec",
+          "width": 800
+        }
+      },
+      "source_sha256": {
+        "animated": "727dd608bd6b74601859a7176834af084e70d42d7a4c155b208e1b322f0589fe",
+        "still": "158c3fd2f6bf5e434236a239381a6fc40824d7f3db77aa3a318c75a956df5bb6"
+      }
+    }
+  },
+  "schema": 1,
+  "tolerance": {
+    "channel": 16,
+    "fraction": 0.02,
+    "mean": 1.5
+  }
+}
