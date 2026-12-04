@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import re
 import struct
@@ -31,6 +32,7 @@ MAX_README = 32 * 1024
 MAX_SVG = 260 * 1024
 MAX_REFERENCED_TOTAL = 700 * 1024
 MAX_GIF = 2 * 1024 * 1024
+MAX_MOTION_SVG_TOTAL = 600 * 1024
 
 PASSES = 0
 FAILURES: list[str] = []
@@ -83,6 +85,74 @@ def _local_path(url: str) -> str | None:
     if not value:
         return None
     return value.lstrip("./")
+
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _gif_metadata(path: Path) -> dict | None:
+    """Parse GIF dimensions, frame timing and colour-table layout."""
+    data = path.read_bytes()
+    if data[:6] not in (b"GIF87a", b"GIF89a") or len(data) < 13:
+        return None
+    width, height = struct.unpack("<HH", data[6:10])
+    packed = data[10]
+    global_table = bool(packed & 0x80)
+    table_size = 2 ** ((packed & 0x07) + 1) if global_table else 0
+    position = 13 + table_size * 3
+    frames = 0
+    delays: list[int] = []
+    local_tables = 0
+    loop = None
+    while position < len(data):
+        marker = data[position]
+        if marker == 0x21:  # extension
+            label = data[position + 1]
+            position += 2
+            blocks = []
+            while position < len(data):
+                size = data[position]
+                position += 1
+                if size == 0:
+                    break
+                blocks.append(data[position:position + size])
+                position += size
+            if label == 0xF9 and blocks and len(blocks[0]) == 4:
+                delays.append(struct.unpack("<H", blocks[0][1:3])[0])
+            elif (label == 0xFF and len(blocks) > 1
+                  and blocks[0].startswith(b"NETSCAPE2.0")
+                  and blocks[1][:1] == b"\x01" and len(blocks[1]) >= 3):
+                loop = struct.unpack("<H", blocks[1][1:3])[0]
+        elif marker == 0x2C:  # image descriptor
+            if position + 10 > len(data):
+                return None
+            frames += 1
+            image_packed = data[position + 9]
+            position += 10
+            if image_packed & 0x80:
+                local_tables += 1
+                position += 3 * (2 ** ((image_packed & 0x07) + 1))
+            position += 1  # LZW minimum code size
+            while position < len(data):
+                size = data[position]
+                position += 1
+                if size == 0:
+                    break
+                position += size
+        elif marker == 0x3B:  # trailer
+            break
+        else:
+            return None
+    return {
+        "width": width,
+        "height": height,
+        "frames": frames,
+        "delays": delays,
+        "loop": loop,
+        "global_table": global_table,
+        "local_tables": local_tables,
+    }
 
 
 def _image_size(path: Path) -> tuple[int, int] | None:
@@ -317,6 +387,13 @@ def validate_expected_dimensions() -> None:
         "assets/projects/netpulse.svg": (1600, 232),
         "assets/projects/glucoguard.svg": (1600, 232),
         "assets/graphics/telemetry.svg": (1600, 660),
+        "assets/motion/banner-organic.svg": (1600, 560),
+        "assets/motion/banner-organic-still.svg": (1600, 560),
+        "assets/motion/tendril-growth.svg": (1000, 600),
+        "assets/motion/tendril-growth-still.svg": (1000, 600),
+        "assets/motion/neural-network.svg": (1200, 620),
+        "assets/motion/neural-network-still.svg": (1200, 620),
+        "assets/logo/symbiotex-sigil-still.svg": (900, 900),
     }
     for rel, (want_w, want_h) in expected.items():
         path = ROOT / rel
@@ -331,6 +408,195 @@ def validate_expected_dimensions() -> None:
         got = (float(parts[2]), float(parts[3]))
         check(got == (want_w, want_h),
               f"unexpected dimensions for {rel}: {got[0]:g}x{got[1]:g}, expected {want_w}x{want_h}")
+
+
+# ---------------------------------------------------------------------------
+# Motion validation
+# ---------------------------------------------------------------------------
+
+MOTION_SCENES = {
+    "banner-organic": {
+        "width": 1600, "height": 560, "duration": 6.4, "fps": 12.5,
+        "frame_count": 80, "frame_duration_ms": 80,
+        "gif_width": 800, "gif_height": 280, "freeze_phase": 0.5,
+        "seed": "SX-ORGANIC-BANNER-V1",
+        "title": "SYMBIOTEX organic motion banner",
+    },
+    "tendril-growth": {
+        "width": 1000, "height": 600, "duration": 7.2, "fps": 12.5,
+        "frame_count": 90, "frame_duration_ms": 80,
+        "gif_width": 800, "gif_height": 480, "freeze_phase": 0.5,
+        "seed": "SX-TENDRIL-GROWTH-V1",
+        "title": "SYMBIOTEX tendril growth study",
+    },
+    "neural-network": {
+        "width": 1200, "height": 620, "duration": 7.2, "fps": 12.5,
+        "frame_count": 90, "frame_duration_ms": 80,
+        "gif_width": 800, "gif_height": 413, "freeze_phase": 0.5,
+        "seed": "SX-NEURAL-FIELD-V1",
+        "title": "SYMBIOTEX neural field",
+    },
+}
+
+
+def _smil_count(root: ET.Element) -> int:
+    return sum(1 for element in root.iter()
+               if _local_name(element.tag)
+               in ("animate", "animatetransform", "animatemotion", "set"))
+
+
+def validate_motion() -> None:
+    doc_path = ROOT / "docs" / "MOTION.md"
+    check(doc_path.exists(), "docs/MOTION.md is missing")
+    if doc_path.exists():
+        body = read_text(doc_path)
+        for needle in ("Fixed-topology morphing", "build.py --check",
+                       "prefers-reduced-motion", "Phase 1 compatibility",
+                       "Limitations", "disposal=1", "validate_assets.py"):
+            check(needle.lower() in body.lower(),
+                  f"docs/MOTION.md is missing: {needle}")
+
+    text = read_text(README) if README.exists() else ""
+    check("<picture>" in text, "README has no reduced-motion <picture>")
+    check('media="(prefers-reduced-motion: reduce)"' in text,
+          "README picture has no reduced-motion media query")
+    check('srcset="assets/motion/banner-organic-still.svg"' in text,
+          "README picture has no static banner source")
+    check('src="assets/motion/banner-organic.svg"' in text,
+          "README does not embed the flagship banner")
+    check("docs/MOTION.md" in text, "README does not link the motion documentation")
+    for scene in ("tendril-growth", "neural-network"):
+        for suffix in (".svg", "-still.svg", ".gif"):
+            check(f"assets/motion/{scene}{suffix}" in text,
+                  f"README does not link {scene}{suffix}")
+        check(f'<img src="assets/motion/{scene}.svg"' not in text,
+              f"README embeds non-flagship scene: {scene}")
+
+    manifest_path = ROOT / "assets" / "motion" / "manifest.json"
+    check(manifest_path.exists(), "assets/motion/manifest.json is missing")
+    if not manifest_path.exists():
+        return
+    try:
+        manifest = json.loads(read_text(manifest_path))
+    except json.JSONDecodeError as exc:
+        check(False, f"motion manifest JSON is invalid: {exc}")
+        return
+    check(manifest.get("schema") == 1, "motion manifest schema mismatch")
+    check(manifest.get("engine") == "SYMBIOTEX organic motion engine",
+          "motion manifest engine label mismatch")
+    check(manifest.get("generated_by") == "scripts/animation/build.py",
+          "motion manifest generator mismatch")
+
+    scenes = manifest.get("scenes") or {}
+    check(set(scenes) == set(MOTION_SCENES),
+          "motion manifest scenes do not match the expected registry")
+    total_svg = 0
+    for key, expected in MOTION_SCENES.items():
+        entry = scenes.get(key) or {}
+        for field, value in expected.items():
+            check(entry.get(field) == value,
+                  f"motion manifest {field} mismatch for {key}")
+        files = entry.get("files") or {}
+        for variant, name, animated in (
+            ("animated", f"{key}.svg", True),
+            ("still", f"{key}-still.svg", False),
+        ):
+            record = files.get(variant) or {}
+            rel = f"assets/motion/{name}"
+            path = ROOT / rel
+            check(record.get("path") == rel,
+                  f"motion manifest path mismatch for {key} {variant}")
+            check(path.exists(), f"motion SVG is missing: {rel}")
+            if not path.exists():
+                continue
+            data = path.read_bytes()
+            total_svg += len(data)
+            check(record.get("bytes") == len(data),
+                  f"motion manifest byte count mismatch for {key} {variant}")
+            check(record.get("sha256") == _sha256(data),
+                  f"motion manifest hash mismatch for {key} {variant}")
+            try:
+                root = ET.fromstring(data.decode("utf-8"))
+            except ET.ParseError as exc:
+                check(False, f"invalid motion SVG {rel}: {exc}")
+                continue
+            smil = _smil_count(root)
+            if animated:
+                check(smil > 0, f"animated motion SVG has no SMIL: {rel}")
+            else:
+                check(smil == 0, f"motion still contains {smil} SMIL element(s): {rel}")
+            check(root.get("width") == str(expected["width"]) and
+                  root.get("height") == str(expected["height"]),
+                  f"motion SVG dimensions mismatch: {rel}")
+            check(root.get("viewBox") ==
+                  f"0 0 {expected['width']} {expected['height']}",
+                  f"motion SVG viewBox mismatch: {rel}")
+
+        gif_record = files.get("gif") or {}
+        gif_rel = f"assets/motion/{key}.gif"
+        gif_path = ROOT / gif_rel
+        check(gif_record.get("path") == gif_rel,
+              f"motion manifest GIF path mismatch for {key}")
+        check(gif_path.exists(), f"motion GIF is missing: {gif_rel}")
+        if gif_path.exists():
+            data = gif_path.read_bytes()
+            check(0 < len(data) <= MAX_GIF,
+                  f"motion GIF exceeds {MAX_GIF // 1024 // 1024} MB: {gif_rel}")
+            check(gif_record.get("bytes") == len(data),
+                  f"motion manifest GIF size mismatch for {key}")
+            check(gif_record.get("sha256") == _sha256(data),
+                  f"motion manifest GIF hash mismatch for {key}")
+            info = _gif_metadata(gif_path)
+            check(info is not None, f"invalid GIF structure: {gif_rel}")
+            if info:
+                check((info["width"], info["height"]) ==
+                      (expected["gif_width"], expected["gif_height"]),
+                      f"motion GIF dimensions mismatch: {gif_rel}")
+                check(info["frames"] == expected["frame_count"],
+                      f"motion GIF frame count mismatch: {gif_rel}")
+                check(info["loop"] == 0, f"motion GIF does not loop forever: {gif_rel}")
+                check(info["global_table"] and info["local_tables"] == 0,
+                      f"motion GIF does not use one global colour table: {gif_rel}")
+                check(len(info["delays"]) == info["frames"] and
+                      set(info["delays"]) == {expected["frame_duration_ms"] // 10},
+                      f"motion GIF frame delays are wrong: {gif_rel}")
+                check(gif_record.get("frames") == info["frames"],
+                      f"motion manifest GIF frames mismatch for {key}")
+                check(gif_record.get("duration_ms") == expected["frame_duration_ms"],
+                      f"motion manifest GIF duration mismatch for {key}")
+                check(gif_record.get("loop") == 0,
+                      f"motion manifest GIF loop mismatch for {key}")
+                check(gif_record.get("width") == info["width"] and
+                      gif_record.get("height") == info["height"],
+                      f"motion manifest GIF dimensions mismatch for {key}")
+
+    check(total_svg <= MAX_MOTION_SVG_TOTAL,
+          f"motion SVG total is {total_svg / 1024:.0f} KB, "
+          f"over {MAX_MOTION_SVG_TOTAL // 1024} KB")
+
+    sigil = manifest.get("sigil") or {}
+    sigil_rel = "assets/logo/symbiotex-sigil-still.svg"
+    sigil_path = ROOT / sigil_rel
+    check(sigil.get("path") == sigil_rel, "motion manifest sigil path mismatch")
+    check(sigil_path.exists(), f"static sigil is missing: {sigil_rel}")
+    if sigil_path.exists():
+        data = sigil_path.read_bytes()
+        check(sigil.get("bytes") == len(data), "motion manifest sigil size mismatch")
+        check(sigil.get("sha256") == _sha256(data), "motion manifest sigil hash mismatch")
+        check(sigil.get("smil") == 0, "motion manifest sigil is not static")
+        try:
+            root = ET.fromstring(data.decode("utf-8"))
+        except ET.ParseError as exc:
+            check(False, f"invalid static sigil XML: {exc}")
+        else:
+            check(_smil_count(root) == 0, "static sigil contains SMIL")
+            check(root.get("width") == "900" and root.get("height") == "900",
+                  "static sigil dimensions are not 900x900")
+        phase1 = ROOT / "assets" / "logo" / "symbiotex-sigil-static.svg"
+        check(phase1.exists(), "Phase 1 sigil is missing")
+        if phase1.exists():
+            check(phase1.read_bytes() != data,
+                  "new static sigil overwrote the Phase 1 sigil")
 
 
 # ---------------------------------------------------------------------------
@@ -428,7 +694,7 @@ def _workflow(name: str) -> dict:
     triggers = data.get("on", data.get(True))
     check(isinstance(triggers, dict), f"workflow {name} has no trigger mapping")
     if isinstance(triggers, dict):
-        check("schedule" in triggers or name == "validate.yml",
+        check("schedule" in triggers or name in ("validate.yml", "motion.yml"),
               f"workflow {name} has no schedule trigger")
         check("workflow_dispatch" in triggers, f"workflow {name} has no manual trigger")
         check("pull_request_target" not in triggers, f"unsafe pull_request_target in {name}")
@@ -441,6 +707,15 @@ def _workflow(name: str) -> dict:
         if name == "validate.yml":
             check("push" in triggers and "pull_request" in triggers,
                   "validate.yml should run on push and pull_request")
+        if name == "motion.yml":
+            check("push" in triggers and "pull_request" in triggers and
+                  "workflow_dispatch" in triggers,
+                  "motion.yml should run on push, pull_request and dispatch")
+            paths = (triggers.get("push") or {}).get("paths") or []
+            for expected_path in ("assets/motion/**", "docs/MOTION.md",
+                                  "scripts/animation/**"):
+                check(expected_path in paths,
+                      f"motion.yml push paths do not cover {expected_path}")
     permissions = data.get("permissions") or {}
     if name in ("snake.yml", "telemetry.yml"):
         check(permissions.get("contents") == "write",
@@ -481,6 +756,29 @@ def _workflow(name: str) -> dict:
               "validate.yml does not run validate_profile.py")
         check("scripts/requirements.txt" in joined,
               "validate.yml does not install requirements")
+    if name == "motion.yml":
+        check("scripts/requirements-motion.txt" in joined,
+              "motion.yml does not install the motion requirements")
+        check("scripts/animation/build.py --check" in joined,
+              "motion.yml does not run the deterministic build check")
+        check("scripts/animation/validate_assets.py" in joined,
+              "motion.yml does not validate the rendered assets")
+        check("scripts/validate_profile.py" in joined,
+              "motion.yml does not validate the profile")
+        check("unittest discover -s tests" in joined,
+              "motion.yml does not run the unit suite")
+        check("tests.animation.test_visual" in joined,
+              "motion.yml does not run the visual regression test")
+        jobs_data = data.get("jobs") or {}
+        containers = [str((job or {}).get("container", ""))
+                      for job in jobs_data.values()]
+        check(any(value.startswith("mcr.microsoft.com/playwright/python")
+                  for value in containers),
+              "motion.yml does not use the Playwright Python image")
+        check(any(action.startswith("actions/upload-artifact@") for action in uses),
+              "motion.yml does not upload visual diffs")
+        check("tests/animation/baselines/diffs/" in read_text(path),
+              "motion.yml does not collect the visual diff directory")
     check(not re.search(r"secrets\.(?!GITHUB_TOKEN)", read_text(path)),
           f"workflow {name} references an unexpected secret")
     return data
@@ -507,22 +805,45 @@ def validate_files() -> None:
         "assets/animations/snake-dark.svg",
         "assets/animations/snake-light.svg",
         "assets/social/preview.png",
+        "assets/motion/banner-organic.svg",
+        "assets/motion/banner-organic-still.svg",
+        "assets/motion/banner-organic.gif",
+        "assets/motion/tendril-growth.svg",
+        "assets/motion/tendril-growth-still.svg",
+        "assets/motion/tendril-growth.gif",
+        "assets/motion/neural-network.svg",
+        "assets/motion/neural-network-still.svg",
+        "assets/motion/neural-network.gif",
+        "assets/motion/manifest.json",
+        "assets/logo/symbiotex-sigil-still.svg",
         "data/telemetry.json",
         "scripts/telemetry.py",
         "scripts/render_media.py",
         "scripts/preview_assets.py",
         "scripts/validate_profile.py",
         "scripts/requirements.txt",
+        "scripts/requirements-motion.txt",
+        "scripts/animation/build.py",
+        "scripts/animation/export.py",
+        "scripts/animation/validate_assets.py",
+        "scripts/animation/perf.py",
+        "tests/animation/baselines/manifest.json",
         "docs/DESIGN.md",
         "docs/DEPLOYMENT.md",
         "docs/CUSTOMIZATION.md",
         "docs/ASSET-CREDITS.md",
+        "docs/MOTION.md",
         ".github/workflows/snake.yml",
         ".github/workflows/telemetry.yml",
         ".github/workflows/validate.yml",
+        ".github/workflows/motion.yml",
     )
     for rel in required:
         check((ROOT / rel).exists(), f"required file is missing: {rel}")
+
+    baselines = sorted((ROOT / "tests" / "animation" / "baselines").glob("*.png"))
+    check(len(baselines) == 9,
+          f"expected 9 visual baselines, found {len(baselines)}")
 
     for font in ("Archivo-variable.ttf", "InstrumentSerif-Italic.ttf",
                  "MrsSaintDelafield-Regular.ttf"):
@@ -640,6 +961,13 @@ def main() -> int:
         "assets/projects/netpulse.svg",
         "assets/projects/glucoguard.svg",
         "assets/graphics/telemetry.svg",
+        "assets/motion/banner-organic.svg",
+        "assets/motion/banner-organic-still.svg",
+        "assets/motion/tendril-growth.svg",
+        "assets/motion/tendril-growth-still.svg",
+        "assets/motion/neural-network.svg",
+        "assets/motion/neural-network-still.svg",
+        "assets/logo/symbiotex-sigil-still.svg",
     )
     for rel in strict:
         validate_svg(rel, strict_title=True)
@@ -649,11 +977,14 @@ def main() -> int:
         validate_svg(rel, strict_title=False)
     validate_expected_dimensions()
 
+    print("  checking organic motion assets")
+    validate_motion()
+
     print("  checking public telemetry")
     validate_telemetry()
 
     print("  checking workflows")
-    for name in ("snake.yml", "telemetry.yml", "validate.yml"):
+    for name in ("snake.yml", "telemetry.yml", "validate.yml", "motion.yml"):
         _workflow(name)
 
     print("  checking repository hygiene and docs")
