@@ -19,9 +19,10 @@ images. GitHub can serve the SVGs inside an `<img>` tag exactly as they are.
 | `symbiotex-sigil-still` | 900×900 | static | — | — | 62.0 KB | — |
 
 All three GIFs are 800 px wide, 80 ms per frame and loop forever. The six scene
-SVGs total 433.5 KB; the GIFs total 635.7 KB. The README embeds only the flagship
-banner (animated SVG plus reduced-motion still), keeping its referenced payload
-at 657.0 KB against the 700 KB budget.
+SVGs total 433.5 KB; the GIFs total 635.7 KB. The README embeds the flagship
+banner (animated SVG plus reduced-motion still) and both study GIFs (each with a
+reduced-motion still), for a referenced payload of 1241 KB against the 1400 KB
+budget.
 
 - `banner-organic`: the flagship. A crimson eye, three hand-authored tendon
   bands, recursive tendrils and a chrome wordmark.
@@ -161,8 +162,8 @@ drawing.
 
 GitHub’s README renderer supports `<picture>` for colour schemes; support for
 `prefers-reduced-motion` in that context is a platform detail and can change.
-Readers who need a guaranteed static image can open the still directly, and the
-other two scenes are linked rather than embedded.
+Readers who need a guaranteed static image can open the still directly; all
+three scenes are embedded, and each has a static SVG fallback.
 
 ## Validation and tests
 
@@ -218,8 +219,8 @@ Measured on the development machine with `python scripts/animation/perf.py`
 The SVG payload is dominated by path data. Gzip transfer sizes are much smaller:
 25.0 KB for the animated banner, 19.5 KB for tendril growth and 6.6 KB for the
 neural field. The README loads one of the two banner variants (browser-dependent
-media selection), not both in normal rendering; the 657 KB budget figure counts
-both conservatively.
+media selection), not both in normal rendering; the 1241 KB referenced payload
+counts both conservatively.
 
 ## Phase 1 compatibility
 
@@ -229,7 +230,7 @@ both conservatively.
   `assets/graphics/`, `assets/projects/` and `assets/logo/` are untouched.
 - `assets/logo/symbiotex-sigil-static.svg` remains byte-for-byte unchanged.
 - The README keeps its Phase 1 images and links; the new section adds one
-  flagship embed and two scene links.
+  flagship embed and two study GIFs with still fallbacks.
 - `scripts/validate_profile.py` continues to validate the old profile and now
   also checks the motion assets, dimensions, docs and workflow.
 
@@ -254,5 +255,5 @@ both conservatively.
 3. Run `python scripts/animation/build.py`, then export its GIF.
 4. Add it to `validate_assets.py` only if it needs a bespoke invariant; the
    registry already covers the standard checks.
-5. Link it from the README instead of embedding it, unless it becomes the new
-   flagship.
+5. Embed it in the README with a still fallback if it belongs in the motion
+   showcase.
