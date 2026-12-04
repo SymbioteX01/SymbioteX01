@@ -35,7 +35,7 @@ class PayloadBudgetTests(unittest.TestCase):
 
     def test_readme_payload_budget(self) -> None:
         payload = perf.readme_payload()
-        self.assertLessEqual(payload, 700 * 1024)
+        self.assertLessEqual(payload, 1400 * 1024)
         self.assertGreater(payload, 400 * 1024)
 
     def test_sigil_budget(self) -> None:

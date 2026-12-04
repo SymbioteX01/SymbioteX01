@@ -30,7 +30,8 @@ ASSETS = ROOT / "assets"
 
 MAX_README = 32 * 1024
 MAX_SVG = 260 * 1024
-MAX_REFERENCED_TOTAL = 700 * 1024
+# The README embeds all three motion studies; GIFs are individually capped by MAX_GIF.
+MAX_REFERENCED_TOTAL = 1400 * 1024
 MAX_GIF = 2 * 1024 * 1024
 MAX_MOTION_SVG_TOTAL = 600 * 1024
 

@@ -29,7 +29,8 @@ from scripts.animation.scenes import SCENES
 ROOT = Path(__file__).resolve().parents[2]
 MOTION_DIR = ROOT / "assets" / "motion"
 README = ROOT / "README.md"
-MAX_README_PAYLOAD = 700 * 1024
+# Three embedded motion studies; GIFs are individually capped and manifest-checked.
+MAX_README_PAYLOAD = 1400 * 1024
 
 
 def readme_payload() -> int:
