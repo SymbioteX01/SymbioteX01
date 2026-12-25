@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img">
+  <title>The Watchtower — Secure Channel Terminal</title>
+  <desc>Animated Night's Watch command terminal displaying system initialization and developer identification for Ayush Navale.</desc>
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#09101C"/>
+      <stop offset="100%" stop-color="#050609"/>
+    </linearGradient>
+    <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D192B"/>
+      <stop offset="50%" stop-color="#08111E"/>
+      <stop offset="100%" stop-color="#0D192B"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#55D6FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#55D6FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#55D6FF" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="crtLines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#FFFFFF" fill-opacity="0.025"/>
+    </pattern>
+    
+      <clipPath id="tc0">
+        <rect x="34" y="67" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.0136;0.0576;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc1">
+        <rect x="34" y="93" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.0545;0.0885;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc2">
+        <rect x="34" y="119" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.0955;0.1335;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc3">
+        <rect x="34" y="145" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.1345;0.1673;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc4">
+        <rect x="34" y="171" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.1709;0.2036;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc5">
+        <rect x="34" y="197" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.2091;0.2491;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc6">
+        <rect x="34" y="223" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.2473;0.2833;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+      <clipPath id="tc7">
+        <rect x="34" y="249" width="0" height="24">
+          <animate attributeName="width"
+                   values="0;0;810;810;0"
+                   keyTimes="0;0.2836;0.3164;0.92;1"
+                   dur="11s" repeatCount="indefinite"/>
+        </rect>
+      </clipPath>
+    <style>
+      .blink { animation: nwBlink 1.1s steps(2, start) infinite; }
+      .ledPulse { animation: nwLed 2.6s ease-in-out infinite; }
+      .scan { animation: nwScan 5.5s linear infinite; }
+      @keyframes nwBlink { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+      @keyframes nwLed { 0%,100% { opacity:0.55; } 50% { opacity:1; } }
+      @keyframes nwScan { 0% { transform:translateY(-60px); } 100% { transform:translateY(420px); } }
+    </style>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="1" y="1" width="898" height="358" rx="4" fill="url(#termBg)" stroke="#8396A8" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="1" y="1" width="898" height="42" rx="4" fill="url(#hdrBg)"/>
+  <line x1="1" y1="43" x2="899" y2="43" stroke="#55D6FF" stroke-opacity="0.32" stroke-width="1"/>
+  <!-- Header LEDs styled as forged studs -->
+  <circle cx="24" cy="22" r="4.5" fill="#9B2636"/>
+  <circle cx="42" cy="22" r="4.5" fill="#E89C4E" opacity="0.85"/>
+  <circle class="ledPulse" cx="60" cy="22" r="4.5" fill="#55D6FF"/>
+  <!-- Terminal Title -->
+  <text x="450.0" y="27" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="13" font-weight="700" fill="#E7EDF4" letter-spacing="3.6">THE WATCHTOWER  //  SECURE CHANNEL</text>
+  <!-- Right status -->
+  <text x="876" y="26" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#6EE7B7" letter-spacing="1.4">● SIGNAL ENCRYPTED</text>
+
+  <!-- Subtle grid / stone-etch texture -->
+  <rect x="2" y="44" width="896" height="314" fill="url(#crtLines)"/>
+  <!-- Left rune gutter -->
+  <line x1="20" y1="60" x2="20" y2="314" stroke="#8396A8" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Typed command sequence -->
+  <g clip-path="url(#tc0)"><text x="36" y="84" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#E7EDF4" letter-spacing="0.4">watchtower@castle-black:~$ ./init_nights_watch.sh --verify</text></g><g clip-path="url(#tc1)"><text x="36" y="110" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="400" fill="#55D6FF" letter-spacing="0.4">&gt; Initializing Night&#x27;s Watch...</text></g><g clip-path="url(#tc2)"><text x="36" y="136" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="400" fill="#55D6FF" letter-spacing="0.4">&gt; Establishing secure connection...</text></g><g clip-path="url(#tc3)"><text x="36" y="162" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="400" fill="#9AA7B5" letter-spacing="0.4">&gt; Scanning the unknown...</text></g><g clip-path="url(#tc4)"><text x="36" y="188" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="400" fill="#6EE7B7" letter-spacing="0.4">&gt; Intelligence systems online.</text></g><g clip-path="url(#tc5)"><text x="36" y="214" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#E7EDF4" letter-spacing="0.4">&gt; Developer identified: AYUSH NAVALE</text></g><g clip-path="url(#tc6)"><text x="36" y="240" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="400" fill="#55D6FF" letter-spacing="0.4">&gt; Mission: BUILD. LEARN. PROTECT.</text></g><g clip-path="url(#tc7)"><text x="36" y="266" font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="14.5" font-weight="700" fill="#C94456" letter-spacing="0.4">&gt; The Wall must never fall.</text></g>
+
+  <!-- Final blinking cursor -->
+  <text x="36" y="300" font-family="Consolas,monospace" font-size="13" fill="#8396A8" opacity="0.88">watchtower@castle-black:~$</text>
+  <rect class="blink" x="260" y="287" width="9" height="16" fill="#55D6FF"/>
+
+  <!-- Footer bar -->
+  <line x1="24" y1="326" x2="876" y2="326" stroke="#8396A8" stroke-opacity="0.24" stroke-width="1"/>
+  <text x="36" y="346" font-family="Consolas,monospace" font-size="10" fill="#8396A8" letter-spacing="1.4">NODE: NORTH-WALL-01   |   CLEARANCE: SYMBIOTEX01   |   STATUS: ACTIVE WATCH</text>
+  <text x="864" y="346" text-anchor="end" font-family="Consolas,monospace" font-size="10" fill="#55D6FF" opacity="0.85" letter-spacing="1.2">LOOP 11.0s</text>
+
+  <!-- Sweeping scanline beam -->
+  <rect class="scan" x="2" y="0" width="896" height="46" fill="url(#scanGrad)" pointer-events="none"/>
+  
+    <path d="M 1 17 L 1 1 L 17 1
+             M 883 1 L 899 1 L 899 17
+             M 1 343 L 1 359 L 17 359
+             M 883 359 L 899 359 L 899 343"
+          fill="none" stroke="#55D6FF" stroke-width="1.8" stroke-opacity="0.82"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 118" width="900" height="118" role="img">
+  <title>SymbioteX01 — Night's Watch Closing Crest</title>
+  <desc>Minimal engraved crest combining the Night's Watch oath and SymbioteX01 developer identity.</desc>
+  <rect width="900" height="118" fill="#050609"/>
+  <line x1="120" y1="22" x2="424.0" y2="22" stroke="#8396A8" stroke-opacity="0.38" stroke-width="1"/>
+  <line x1="476.0" y1="22" x2="780" y2="22" stroke="#8396A8" stroke-opacity="0.38" stroke-width="1"/>
+  <polygon points="450.0,12 460.0,22 450.0,32 440.0,22" fill="#080E19" stroke="#55D6FF" stroke-width="1.3"/>
+  <circle cx="450.0" cy="22" r="2.6" fill="#C94456"/>
+  <text x="450.0" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#E7EDF4" letter-spacing="6.5">SYMBIOTEX01</text>
+  <text x="450.0" y="82" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12.5" fill="#55D6FF" letter-spacing="2.4">We Are Venom  ·  The Watcher Beyond the Wall</text>
+  <text x="450.0" y="102" text-anchor="middle" font-family="Consolas,monospace" font-size="9.5" fill="#8396A8" letter-spacing="1.8">THE WALL STANDS.  THE WATCH CONTINUES.</text>
+</svg>

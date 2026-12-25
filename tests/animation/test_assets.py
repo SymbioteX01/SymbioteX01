@@ -97,9 +97,10 @@ class AssetValidationTests(unittest.TestCase):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("<picture>", text)
         self.assertIn('media="(prefers-reduced-motion: reduce)"', text)
-        self.assertIn("assets/motion/banner-organic-still.svg", text)
-        self.assertIn("assets/motion/banner-organic.svg", text)
-        self.assertIn("docs/MOTION.md", text)
+        self.assertIn("assets/hero/hero-still.webp", text)
+        self.assertIn("assets/hero/hero-beyond-the-wall.webp", text)
+        self.assertIn("docs/asset-attribution.md", text)
+        self.assertTrue((ROOT / "docs" / "MOTION.md").exists())
         self.assertNotIn('<img src="assets/motion/tendril-growth.svg"', text)
         self.assertNotIn('<img src="assets/motion/neural-network.svg"', text)
 

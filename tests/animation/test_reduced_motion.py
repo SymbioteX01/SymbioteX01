@@ -20,14 +20,22 @@ def smil_count(path: Path) -> int:
 
 class ReducedMotionMarkupTests(unittest.TestCase):
     def test_picture_uses_still_source(self) -> None:
+        from PIL import Image
+
         text = README.read_text(encoding="utf-8")
         picture = re.search(r"<picture>.*?</picture>", text, re.S)
         self.assertIsNotNone(picture)
         block = picture.group(0)
         self.assertIn('media="(prefers-reduced-motion: reduce)"', block)
-        self.assertIn("assets/motion/banner-organic-still.svg", block)
-        self.assertIn('src="assets/motion/banner-organic.svg"', block)
+        self.assertIn("assets/hero/hero-still.webp", block)
+        self.assertIn('src="assets/hero/hero-beyond-the-wall.webp"', block)
         self.assertLess(block.index("<source"), block.index("<img"))
+        hero_animated = ROOT / "assets" / "hero" / "hero-beyond-the-wall.webp"
+        hero_still = ROOT / "assets" / "hero" / "hero-still.webp"
+        with Image.open(hero_animated) as anim_img, Image.open(hero_still) as still_img:
+            self.assertGreater(getattr(anim_img, "n_frames", 1), 1)
+            self.assertEqual(getattr(still_img, "n_frames", 1), 1)
+            self.assertEqual(anim_img.size, still_img.size)
 
     def test_still_is_static_and_same_canvas(self) -> None:
         animated = MOTION / "banner-organic.svg"

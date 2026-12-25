@@ -315,18 +315,29 @@ def validate_readme() -> None:
     if not README.exists():
         return
     text = README.read_text(encoding="utf-8")
-    check("assets/motion/banner-organic.svg" in text,
-          "README does not embed the flagship banner")
-    check("assets/motion/banner-organic-still.svg" in text,
-          "README does not provide the reduced-motion banner")
+    hero_animated = ROOT / "assets" / "hero" / "hero-beyond-the-wall.webp"
+    hero_still = ROOT / "assets" / "hero" / "hero-still.webp"
+    check("assets/hero/hero-beyond-the-wall.webp" in text,
+          "README does not embed the flagship Night's Watch hero")
+    check("assets/hero/hero-still.webp" in text,
+          "README does not provide the reduced-motion hero")
     check('media="(prefers-reduced-motion: reduce)"' in text,
-          "README banner has no reduced-motion source")
-    check("assets/motion/tendril-growth.svg" in text,
-          "README does not link the tendril growth scene")
-    check("assets/motion/neural-network.svg" in text,
-          "README does not link the neural network scene")
-    check("docs/MOTION.md" in text, "README does not link the motion documentation")
-    # Only the banner may be embedded; the other scenes are links.
+          "README hero has no reduced-motion source")
+    check(hero_animated.exists(), "flagship hero WebP is missing")
+    if hero_animated.exists():
+        data = hero_animated.read_bytes()
+        check(data[:4] == b"RIFF" and data[8:12] == b"WEBP" and b"ANIM" in data[:64],
+              "flagship hero WebP is not animated")
+    check(hero_still.exists(), "reduced-motion hero WebP is missing")
+    if hero_still.exists():
+        with Image.open(hero_still) as still_img:
+            check(getattr(still_img, "n_frames", 1) == 1,
+                  "reduced-motion hero WebP must be a single static frame")
+    check("docs/asset-attribution.md" in text,
+          "README does not link docs/asset-attribution.md")
+    check((ROOT / "docs" / "MOTION.md").exists(),
+          "legacy motion documentation docs/MOTION.md is missing")
+    # Legacy non-flagship motion scenes must stay preserved, not embedded in README.
     for scene in ("tendril-growth", "neural-network"):
         check(f'<img src="assets/motion/{scene}.svg"' not in text,
               f"README embeds non-flagship scene: {scene}")

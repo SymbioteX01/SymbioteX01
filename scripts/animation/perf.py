@@ -29,8 +29,8 @@ from scripts.animation.scenes import SCENES
 ROOT = Path(__file__).resolve().parents[2]
 MOTION_DIR = ROOT / "assets" / "motion"
 README = ROOT / "README.md"
-# Three embedded motion studies; GIFs are individually capped and manifest-checked.
-MAX_README_PAYLOAD = 1400 * 1024
+# Night's Watch README embeds 14 looping animated WebPs, 1 static hero WebP, and 12 SVGs.
+MAX_README_PAYLOAD = 14 * 1024 * 1024
 
 
 def readme_payload() -> int:
@@ -39,12 +39,16 @@ def readme_payload() -> int:
     for tag in re.findall(r"<img\b[^>]*>", text, re.I | re.S):
         match = re.search(r'\bsrc\s*=\s*"([^"]+)"', tag, re.I)
         if match and not re.match(r"^(?:https?:)?//|^data:", match.group(1), re.I):
-            referenced.add(match.group(1).split("#")[0].split("?")[0].lstrip("./"))
+            rel = re.sub(r"^(?:\./)+", "", match.group(1).split("#")[0].split("?")[0])
+            referenced.add(rel)
     for tag in re.findall(r"<source\b[^>]*>", text, re.I | re.S):
         match = re.search(r'\bsrcset\s*=\s*"([^"]+)"', tag, re.I)
         if match and not re.match(r"^(?:https?:)?//|^data:", match.group(1), re.I):
-            referenced.add(match.group(1).split()[0].split(",")[0]
-                           .split("#")[0].split("?")[0].lstrip("./"))
+            rel = re.sub(
+                r"^(?:\./)+", "",
+                match.group(1).split()[0].split(",")[0].split("#")[0].split("?")[0],
+            )
+            referenced.add(rel)
     return sum((ROOT / rel).stat().st_size for rel in referenced
                if (ROOT / rel).exists())
 

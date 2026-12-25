@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 436" width="900" height="436" role="img">
+  <title>The Archives of Knowledge — Verified Seals</title>
+  <desc>Illuminated archive seal cards documenting verified certifications from Cisco Networking Academy, AICTE, Anthropic, ISRO, MITAOE, and IYMC.</desc>
+  <rect x="0" y="0" width="900" height="436" rx="4" fill="#050609" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+  
+  <g>
+    <rect x="18.0" y="24.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="18.0" y="24.0" width="276" height="3" fill="#1B5E86"/>
+    <polygon points="76.0,82.0 72.9,87.1 73.1,93.0 67.8,95.8 65.0,101.1 59.1,100.9 54.0,104.0 48.9,100.9 43.0,101.1 40.2,95.8 34.9,93.0 35.1,87.1 32.0,82.0 35.1,76.9 34.9,71.0 40.2,68.2 43.0,62.9 48.9,63.1 54.0,60.0 59.1,63.1 65.0,62.9 67.8,68.2 73.1,71.0 72.9,76.9" fill="#1B5E86" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="54.0" cy="82" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="54.0" y="86.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">JS1</text>
+    <text x="88.0" y="58" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="88.0" y="82" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">JavaScript Essentials 1</text>
+    <text x="88.0" y="102" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Cisco Networking Academy</text>
+    <line x1="88.0" y1="114" x2="278.0" y2="114" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="278.0" y="126" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="312.0" y="24.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="312.0" y="24.0" width="276" height="3" fill="#1B5E86"/>
+    <polygon points="370.0,82.0 366.9,87.1 367.1,93.0 361.8,95.8 359.0,101.1 353.1,100.9 348.0,104.0 342.9,100.9 337.0,101.1 334.2,95.8 328.9,93.0 329.1,87.1 326.0,82.0 329.1,76.9 328.9,71.0 334.2,68.2 337.0,62.9 342.9,63.1 348.0,60.0 353.1,63.1 359.0,62.9 361.8,68.2 367.1,71.0 366.9,76.9" fill="#1B5E86" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="348.0" cy="82" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="348.0" y="86.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">JS2</text>
+    <text x="382.0" y="58" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="382.0" y="82" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">JavaScript Essentials 2</text>
+    <text x="382.0" y="102" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Cisco Networking Academy</text>
+    <line x1="382.0" y1="114" x2="572.0" y2="114" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="572.0" y="126" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="606.0" y="24.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="606.0" y="24.0" width="276" height="3" fill="#1F4F73"/>
+    <polygon points="664.0,82.0 660.9,87.1 661.1,93.0 655.8,95.8 653.0,101.1 647.1,100.9 642.0,104.0 636.9,100.9 631.0,101.1 628.2,95.8 622.9,93.0 623.1,87.1 620.0,82.0 623.1,76.9 622.9,71.0 628.2,68.2 631.0,62.9 636.9,63.1 642.0,60.0 647.1,63.1 653.0,62.9 655.8,68.2 661.1,71.0 660.9,76.9" fill="#1F4F73" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="642.0" cy="82" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="642.0" y="86.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">PY</text>
+    <text x="676.0" y="58" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="676.0" y="82" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">Python Essentials 1 &amp; 2</text>
+    <text x="676.0" y="102" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Cisco Networking Academy</text>
+    <line x1="676.0" y1="114" x2="866.0" y2="114" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="866.0" y="126" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="18.0" y="152.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="18.0" y="152.0" width="276" height="3" fill="#1F4F73"/>
+    <polygon points="76.0,210.0 72.9,215.1 73.1,221.0 67.8,223.8 65.0,229.1 59.1,228.9 54.0,232.0 48.9,228.9 43.0,229.1 40.2,223.8 34.9,221.0 35.1,215.1 32.0,210.0 35.1,204.9 34.9,199.0 40.2,196.2 43.0,190.9 48.9,191.1 54.0,188.0 59.1,191.1 65.0,190.9 67.8,196.2 73.1,199.0 72.9,204.9" fill="#1F4F73" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="54.0" cy="210" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="54.0" y="214.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">NET</text>
+    <text x="88.0" y="186" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="88.0" y="210" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">Networking Basics</text>
+    <text x="88.0" y="230" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Cisco Networking Academy</text>
+    <line x1="88.0" y1="242" x2="278.0" y2="242" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="278.0" y="254" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="312.0" y="152.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="312.0" y="152.0" width="276" height="3" fill="#7A2030"/>
+    <polygon points="370.0,210.0 366.9,215.1 367.1,221.0 361.8,223.8 359.0,229.1 353.1,228.9 348.0,232.0 342.9,228.9 337.0,229.1 334.2,223.8 328.9,221.0 329.1,215.1 326.0,210.0 329.1,204.9 328.9,199.0 334.2,196.2 337.0,190.9 342.9,191.1 348.0,188.0 353.1,191.1 359.0,190.9 361.8,196.2 367.1,199.0 366.9,204.9" fill="#7A2030" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="348.0" cy="210" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="348.0" y="214.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">AI</text>
+    <text x="382.0" y="186" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="382.0" y="210" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">AI Virtual Internship</text>
+    <text x="382.0" y="230" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Cisco · AICTE (2026)</text>
+    <line x1="382.0" y1="242" x2="572.0" y2="242" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="572.0" y="254" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="606.0" y="152.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="606.0" y="152.0" width="276" height="3" fill="#8A4A2E"/>
+    <polygon points="664.0,210.0 660.9,215.1 661.1,221.0 655.8,223.8 653.0,229.1 647.1,228.9 642.0,232.0 636.9,228.9 631.0,229.1 628.2,223.8 622.9,221.0 623.1,215.1 620.0,210.0 623.1,204.9 622.9,199.0 628.2,196.2 631.0,190.9 636.9,191.1 642.0,188.0 647.1,191.1 653.0,190.9 655.8,196.2 661.1,199.0 660.9,204.9" fill="#8A4A2E" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="642.0" cy="210" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="642.0" y="214.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">ANT</text>
+    <text x="676.0" y="186" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="676.0" y="210" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">Claude 101 &amp; AI Fluency</text>
+    <text x="676.0" y="230" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Anthropic · 4 Credentials</text>
+    <line x1="676.0" y1="242" x2="866.0" y2="242" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="866.0" y="254" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="18.0" y="280.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="18.0" y="280.0" width="276" height="3" fill="#22466B"/>
+    <polygon points="76.0,338.0 72.9,343.1 73.1,349.0 67.8,351.8 65.0,357.1 59.1,356.9 54.0,360.0 48.9,356.9 43.0,357.1 40.2,351.8 34.9,349.0 35.1,343.1 32.0,338.0 35.1,332.9 34.9,327.0 40.2,324.2 43.0,318.9 48.9,319.1 54.0,316.0 59.1,319.1 65.0,318.9 67.8,324.2 73.1,327.0 72.9,332.9" fill="#22466B" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="54.0" cy="338" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="54.0" y="342.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">ISRO</text>
+    <text x="88.0" y="314" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="88.0" y="338" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">Bharatiya Antariksh Hack</text>
+    <text x="88.0" y="358" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">ISRO · Hack2skill</text>
+    <line x1="88.0" y1="370" x2="278.0" y2="370" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="278.0" y="382" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="312.0" y="280.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="312.0" y="280.0" width="276" height="3" fill="#3A4E63"/>
+    <polygon points="370.0,338.0 366.9,343.1 367.1,349.0 361.8,351.8 359.0,357.1 353.1,356.9 348.0,360.0 342.9,356.9 337.0,357.1 334.2,351.8 328.9,349.0 329.1,343.1 326.0,338.0 329.1,332.9 328.9,327.0 334.2,324.2 337.0,318.9 342.9,319.1 348.0,316.0 353.1,319.1 359.0,318.9 361.8,324.2 367.1,327.0 366.9,332.9" fill="#3A4E63" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="348.0" cy="338" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="348.0" y="342.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">MIT</text>
+    <text x="382.0" y="314" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2026</text>
+    <text x="382.0" y="338" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">Datathon 2026</text>
+    <text x="382.0" y="358" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">MIT Academy of Engineering</text>
+    <line x1="382.0" y1="370" x2="572.0" y2="370" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="572.0" y="382" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <g>
+    <rect x="606.0" y="280.0" width="276" height="112" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.34" stroke-width="1"/>
+    <rect x="606.0" y="280.0" width="276" height="3" fill="#6B4F22"/>
+    <polygon points="664.0,338.0 660.9,343.1 661.1,349.0 655.8,351.8 653.0,357.1 647.1,356.9 642.0,360.0 636.9,356.9 631.0,357.1 628.2,351.8 622.9,349.0 623.1,343.1 620.0,338.0 623.1,332.9 622.9,327.0 628.2,324.2 631.0,318.9 636.9,319.1 642.0,316.0 647.1,319.1 653.0,318.9 655.8,324.2 661.1,327.0 660.9,332.9" fill="#6B4F22" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="642.0" cy="338" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="642.0" y="342.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">IYMC</text>
+    <text x="676.0" y="314" font-family="Consolas,monospace" font-size="9.5" fill="#55D6FF" letter-spacing="1.8">VERIFIED · 2025</text>
+    <text x="676.0" y="338" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4">Math Challenge (IYMC)</text>
+    <text x="676.0" y="358" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">Qualification &amp; Performance</text>
+    <line x1="676.0" y1="370" x2="866.0" y2="370" stroke="#8396A8" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="866.0" y="382" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="9.5" fill="#8396A8">Sealed in Archive</text>
+  </g>
+  <text x="450.0" y="420" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5" letter-spacing="1.1">VERIFIED RECORDS CROSS-CHECKED AGAINST AYUSHVERSE CERTIFICATE PDF ARCHIVE  ·  NO SELF-AWARDED BADGES</text>
+  
+    <path d="M 1 17 L 1 1 L 17 1
+             M 883 1 L 899 1 L 899 17
+             M 1 419 L 1 435 L 17 435
+             M 883 435 L 899 435 L 899 419"
+          fill="none" stroke="#C94456" stroke-width="1.8" stroke-opacity="0.82"/>
+</svg>
