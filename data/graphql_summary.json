@@ -1,0 +1,23 @@
+{
+  "total_contributions": 412,
+  "commit_contributions": 210,
+  "pr_contributions": 5,
+  "issue_contributions": 0,
+  "repo_contributions": 10,
+  "public_default_branch_commits": 259,
+  "total_stars": 0,
+  "total_forks": 0,
+  "public_repos": 10,
+  "repo_commits": {
+    "SymbioteX01": 71,
+    "ayushverse": 2,
+    "GlucoGuard-T1D": 3,
+    "SIH_Research_Material": 70,
+    "ayushverse_part-2": 6,
+    "AirScope-Lab": 3,
+    "netpulse": 1,
+    "medilens-ai-plus": 54,
+    "CyberSentinel": 35,
+    "Apex": 14
+  }
+}

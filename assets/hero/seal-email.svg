@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278 76" width="278" height="76" role="img">
+  <title>SEND A RAVEN — ayushnavale210@gmail.com</title>
+  <desc>Medieval seal link button for SEND A RAVEN.</desc>
+  <defs>
+    <linearGradient id="sealBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C1524"/>
+      <stop offset="100%" stop-color="#050609"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="276" height="74" rx="4" fill="url(#sealBg)" stroke="#8396A8" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="1" y="1" width="4" height="74" fill="#9AA7B5"/>
+  <polygon points="64.0,38.0 60.9,43.1 61.1,49.0 55.8,51.8 53.0,57.1 47.1,56.9 42.0,60.0 36.9,56.9 31.0,57.1 28.2,51.8 22.9,49.0 23.1,43.1 20.0,38.0 23.1,32.9 22.9,27.0 28.2,24.2 31.0,18.9 36.9,19.1 42.0,16.0 47.1,19.1 53.0,18.9 55.8,24.2 61.1,27.0 60.9,32.9" fill="#354B60" stroke="#E5C07B" stroke-opacity="0.55" stroke-width="1"/><circle cx="42" cy="38" r="15.4" fill="none" stroke="#E7EDF4" stroke-opacity="0.45" stroke-width="0.9"/><text x="42" y="42.0" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.1" fill="#E7EDF4">✉</text>
+  <text x="78" y="33" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#E7EDF4" letter-spacing="2.2">SEND A RAVEN</text>
+  <text x="78" y="53" font-family="Consolas,monospace" font-size="10.2" fill="#9AA7B5">ayushnavale210@gmail.com</text>
+  <text x="260" y="42" text-anchor="end" font-family="Georgia,serif" font-size="15" fill="#9AA7B5">↗</text>
+</svg>

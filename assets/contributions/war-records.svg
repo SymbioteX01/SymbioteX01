@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" width="900" height="392" role="img">
+  <title>Records of the Watch — Public GitHub Telemetry</title>
+  <desc>Verified public GitHub statistics for SymbioteX01 from 2025-12-21 to 2026-12-25: 412 contributions across 10 public repositories.</desc>
+  <rect x="0" y="0" width="900" height="392" rx="4" fill="#050609" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+  
+  <g>
+    <rect x="18.0" y="26.0" width="276" height="86" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="18.0" y1="26.0" x2="64.0" y2="26.0" stroke="#55D6FF" stroke-width="2.2"/>
+    <text x="36.0" y="50" font-family="Georgia,serif" font-size="10.2" font-weight="700" fill="#55D6FF" letter-spacing="1.8">BATTLES FOUGHT</text>
+    <text x="36.0" y="82" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#E7EDF4">412</text>
+    <text x="36.0" y="101" font-family="Consolas,monospace" font-size="9.5" fill="#9AA7B5">Total contributions</text>
+  </g>
+  <g>
+    <rect x="312.0" y="26.0" width="276" height="86" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="312.0" y1="26.0" x2="358.0" y2="26.0" stroke="#55D6FF" stroke-width="2.2"/>
+    <text x="330.0" y="50" font-family="Georgia,serif" font-size="10.2" font-weight="700" fill="#55D6FF" letter-spacing="1.8">KINGDOMS FOUNDED</text>
+    <text x="330.0" y="82" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#E7EDF4">10</text>
+    <text x="330.0" y="101" font-family="Consolas,monospace" font-size="9.5" fill="#9AA7B5">Public repositories</text>
+  </g>
+  <g>
+    <rect x="606.0" y="26.0" width="276" height="86" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="606.0" y1="26.0" x2="652.0" y2="26.0" stroke="#55D6FF" stroke-width="2.2"/>
+    <text x="624.0" y="50" font-family="Georgia,serif" font-size="10.2" font-weight="700" fill="#55D6FF" letter-spacing="1.8">RECORDS INSCRIBED</text>
+    <text x="624.0" y="82" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#E7EDF4">210</text>
+    <text x="624.0" y="101" font-family="Consolas,monospace" font-size="9.5" fill="#9AA7B5">Commit contributions</text>
+  </g>
+  <g>
+    <rect x="18.0" y="126.0" width="276" height="86" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="18.0" y1="126.0" x2="64.0" y2="126.0" stroke="#C94456" stroke-width="2.2"/>
+    <text x="36.0" y="150" font-family="Georgia,serif" font-size="10.2" font-weight="700" fill="#C94456" letter-spacing="1.8">HONOURS RECEIVED</text>
+    <text x="36.0" y="182" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#E7EDF4">0</text>
+    <text x="36.0" y="201" font-family="Consolas,monospace" font-size="9.5" fill="#9AA7B5">GitHub stars earned</text>
+  </g>
+  <g>
+    <rect x="312.0" y="126.0" width="276" height="86" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="312.0" y1="126.0" x2="358.0" y2="126.0" stroke="#55D6FF" stroke-width="2.2"/>
+    <text x="330.0" y="150" font-family="Georgia,serif" font-size="10.2" font-weight="700" fill="#55D6FF" letter-spacing="1.8">LONGEST VIGIL</text>
+    <text x="330.0" y="182" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#E7EDF4">18d</text>
+    <text x="330.0" y="201" font-family="Consolas,monospace" font-size="9.5" fill="#9AA7B5">Peak day: 55 · PRs: 5</text>
+  </g>
+  <g>
+    <rect x="606.0" y="126.0" width="276" height="86" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.32" stroke-width="1"/>
+    <line x1="606.0" y1="126.0" x2="652.0" y2="126.0" stroke="#55D6FF" stroke-width="2.2"/>
+    <text x="624.0" y="150" font-family="Georgia,serif" font-size="10.2" font-weight="700" fill="#55D6FF" letter-spacing="1.8">NIGHTS ON WATCH</text>
+    <text x="624.0" y="182" font-family="Georgia,serif" font-size="28" font-weight="700" fill="#E7EDF4">31/370</text>
+    <text x="624.0" y="201" font-family="Consolas,monospace" font-size="9.5" fill="#9AA7B5">Active days · Streak: 2d</text>
+  </g>
+  <rect x="18" y="230" width="864" height="122" rx="4" fill="#0A1220" stroke="#8396A8" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="36" y="252" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#55D6FF" letter-spacing="2.2">TONGUES OF THE REALM  ·  PUBLIC LANGUAGE BYTES (6.12 MB)</text>
+  <rect x="36" y="264" width="828" height="14" rx="2" fill="#0B1322"/>
+  <clipPath id="langClip"><rect x="36" y="264" width="828" height="14" rx="2"/></clipPath>
+  <g clip-path="url(#langClip)"><rect x="36.0" y="264" width="287.9" height="14" fill="#55D6FF"/><rect x="323.9" y="264" width="213.9" height="14" fill="#4E8FE0"/><rect x="537.8" y="264" width="203.9" height="14" fill="#E8C943"/><rect x="741.7" y="264" width="89.3" height="14" fill="#D16B54"/><rect x="831.0" y="264" width="31.8" height="14" fill="#9478D6"/></g>
+  <rect x="36.0" y="294" width="10" height="10" rx="2" fill="#55D6FF"/><text x="52.0" y="303" font-family="Consolas,monospace" font-size="11.5" fill="#E7EDF4">Python</text><text x="52.0" y="319" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">34.8% · 2079 KB</text><rect x="201.6" y="294" width="10" height="10" rx="2" fill="#4E8FE0"/><text x="217.6" y="303" font-family="Consolas,monospace" font-size="11.5" fill="#E7EDF4">TypeScript</text><text x="217.6" y="319" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">25.8% · 1544 KB</text><rect x="367.2" y="294" width="10" height="10" rx="2" fill="#E8C943"/><text x="383.2" y="303" font-family="Consolas,monospace" font-size="11.5" fill="#E7EDF4">JavaScript</text><text x="383.2" y="319" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">24.6% · 1472 KB</text><rect x="532.8" y="294" width="10" height="10" rx="2" fill="#D16B54"/><text x="548.8" y="303" font-family="Consolas,monospace" font-size="11.5" fill="#E7EDF4">HTML</text><text x="548.8" y="319" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">10.8% · 645 KB</text><rect x="698.4" y="294" width="10" height="10" rx="2" fill="#9478D6"/><text x="714.4" y="303" font-family="Consolas,monospace" font-size="11.5" fill="#E7EDF4">CSS</text><text x="714.4" y="319" font-family="Consolas,monospace" font-size="10" fill="#9AA7B5">3.8% · 230 KB</text>
+  <text x="450.0" y="376" text-anchor="middle" font-family="Consolas,monospace" font-size="9.8" fill="#9AA7B5" letter-spacing="0.8">PUBLIC SNAPSHOT: 2025-12-21 → 2026-12-25  ·  SOURCE: data/telemetry.json  ·  NO THIRD-PARTY STAT CARDS</text>
+  
+    <path d="M 1 17 L 1 1 L 17 1
+             M 883 1 L 899 1 L 899 17
+             M 1 375 L 1 391 L 17 391
+             M 883 391 L 899 391 L 899 375"
+          fill="none" stroke="#55D6FF" stroke-width="1.8" stroke-opacity="0.82"/>
+</svg>
