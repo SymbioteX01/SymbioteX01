@@ -30,8 +30,9 @@ ASSETS = ROOT / "assets"
 
 MAX_README = 32 * 1024
 MAX_SVG = 260 * 1024
-# The README embeds all three motion studies; GIFs are individually capped by MAX_GIF.
-MAX_REFERENCED_TOTAL = 1400 * 1024
+MAX_WEBP = 2 * 1024 * 1024
+# Night's Watch README embeds 14 looping animated WebPs, 1 static hero WebP, and 12 SVGs.
+MAX_REFERENCED_TOTAL = 14 * 1024 * 1024
 MAX_GIF = 2 * 1024 * 1024
 MAX_MOTION_SVG_TOTAL = 600 * 1024
 
@@ -85,7 +86,9 @@ def _local_path(url: str) -> str | None:
     value = url.split("#", 1)[0].split("?", 1)[0]
     if not value:
         return None
-    return value.lstrip("./")
+    while value.startswith("./"):
+        value = value[2:]
+    return value
 
 
 def _sha256(data: bytes) -> str:
@@ -207,6 +210,8 @@ def validate_readme() -> set[str]:
                 check(target.stat().st_size > 512, f"README image is suspiciously small: {src}")
                 check(target.stat().st_size <= MAX_SVG or target.suffix.lower() != ".svg",
                       f"SVG asset exceeds {MAX_SVG // 1024} KB: {src}")
+                check(target.stat().st_size <= MAX_WEBP or target.suffix.lower() != ".webp",
+                      f"WebP asset exceeds {MAX_WEBP // 1024} KB: {src}")
 
     for tag in re.findall(r"<source\b[^>]*>", text, re.I | re.S):
         attrs = _attrs(tag)
@@ -248,6 +253,7 @@ def validate_readme() -> set[str]:
     allowed_external = (
         "https://github.com/symbiotex01",
         "https://symbiotex01.github.io/ayushverse/",
+        "https://arya-hazel-tau.vercel.app/",
         "mailto:ayushnavale210@gmail.com",
     )
     banned_hosts = (
@@ -280,8 +286,8 @@ def validate_readme() -> set[str]:
         "MITAOE": "MIT Academy of Engineering, Pune",
         "email": "ayushnavale210@gmail.com",
         "medical": "not a medical device",
-        "telemetry": "Public telemetry",
-        "evidence": "Evidence log",
+        "telemetry": "public GitHub telemetry",
+        "evidence": "verified public repository",
         "identity": "Ayush Amol Navale",
     }
     for label, needle in required_text.items():
@@ -292,7 +298,6 @@ def validate_readme() -> set[str]:
         "netsage",
         "hypoguard",
         "safebite",
-        "sih_research_material",
         "followers",
         "img.shields.io",
         "github-readme-stats",
@@ -301,13 +306,15 @@ def validate_readme() -> set[str]:
         "linkedin.com",
         "profile.config.json",
         "configure.py",
-        "PENDING",
-        "NOT CONFIGURED",
         "data:image",
         "base64,",
     )
     for term in banned_terms:
         check(term.lower() not in lowered, f"README contains banned or stale term: {term}")
+
+    for placeholder in ("PENDING", "NOT CONFIGURED"):
+        check(placeholder not in text,
+              f"README contains banned or stale term: {placeholder}")
 
     check("<!--@P" not in text, "README still contains old placeholder markers")
     return referenced
@@ -461,15 +468,13 @@ def validate_motion() -> None:
     check("<picture>" in text, "README has no reduced-motion <picture>")
     check('media="(prefers-reduced-motion: reduce)"' in text,
           "README picture has no reduced-motion media query")
-    check('srcset="assets/motion/banner-organic-still.svg"' in text,
-          "README picture has no static banner source")
-    check('src="assets/motion/banner-organic.svg"' in text,
-          "README does not embed the flagship banner")
-    check("docs/MOTION.md" in text, "README does not link the motion documentation")
+    check('srcset="assets/hero/hero-still.webp"' in text,
+          "README picture has no static hero source")
+    check('src="assets/hero/hero-beyond-the-wall.webp"' in text,
+          "README does not embed the flagship Night's Watch hero")
+    check("docs/asset-attribution.md" in text,
+          "README does not link docs/asset-attribution.md")
     for scene in ("tendril-growth", "neural-network"):
-        for suffix in (".svg", "-still.svg", ".gif"):
-            check(f"assets/motion/{scene}{suffix}" in text,
-                  f"README does not link {scene}{suffix}")
         check(f'<img src="assets/motion/{scene}.svg"' not in text,
               f"README embeds non-flagship scene: {scene}")
 
@@ -753,8 +758,8 @@ def _workflow(name: str) -> dict:
         check("data/telemetry.json" in joined, "telemetry.yml does not commit the snapshot")
         check("assets/graphics/telemetry.svg" in joined, "telemetry.yml does not commit the card")
     if name == "validate.yml":
-        check("scripts/validate_profile.py" in joined,
-              "validate.yml does not run validate_profile.py")
+        check("scripts/nights_watch/validate_nw.py" in joined,
+              "validate.yml does not run validate_nw.py")
         check("scripts/requirements.txt" in joined,
               "validate.yml does not install requirements")
     if name == "motion.yml":
