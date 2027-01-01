@@ -12,7 +12,7 @@ from pixel_studio.room.nameplate_plate import draw_nameplate_plate
 def draw_nameplate(buf: PixelBuffer, palette: Palette, label: str) -> tuple[int, int, int, int]:
     clean = label.strip().upper()[:14]
     tw, th = measure_text(clean, scale=1, tracking=1)
-    pad_x = 10
+    pad_x = 12
     w = max(84, tw + pad_x * 2)
     h = 17
     x = 160 - w // 2
