@@ -34,9 +34,7 @@ def save_snapshot(snapshot: TelemetrySnapshot, path: Path) -> None:
         "weather": asdict(snapshot.weather),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2) + "
-", encoding="utf-8", newline="
-")
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def load_snapshot(path: Path) -> TelemetrySnapshot:
