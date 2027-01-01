@@ -41,7 +41,7 @@ def main() -> None:
         watermark=rc.get("watermark", "SYMBIOTEX01"),
         max_books=int(rc.get("max_books", 5)),
     )
-    gif_path = save_gif(frames, out_dir / "pixel-room.gif", duration_ms=duration_ms, colors=128)
+    gif_path = save_gif(frames, out_dir / "pixel-room.gif", duration_ms=duration_ms, colors=64)
     still_path = save_png(frames[0], out_dir / "pixel-room-still.png")
 
     # Save static weather showcase previews (matching Reel frames 6-9)
