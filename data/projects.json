@@ -1,0 +1,106 @@
+{
+  "SIGNALKAVACH": {
+    "icon": "signalkavach",
+    "tile_bg": "#7E7226",
+    "tile_border": "#9E9036",
+    "fg_light": "#F2DC5D",
+    "fg_mid": "#C7B243",
+    "short_desc": "Stop the scam before the money moves. Digital payment fraud prevention, QR/URL scanning and risk reports."
+  },
+  "medilens-ai-plus": {
+    "icon": "medilens",
+    "tile_bg": "#1B3F6B",
+    "tile_border": "#2B5B94",
+    "fg_light": "#55A6FF",
+    "fg_mid": "#3178C6",
+    "short_desc": "Context-aware multilingual medical report intelligence built for 13 Indian languages."
+  },
+  "CyberSentinel": {
+    "icon": "cybersentinel",
+    "tile_bg": "#1B3F6B",
+    "tile_border": "#2B5B94",
+    "fg_light": "#55A6FF",
+    "fg_mid": "#3178C6",
+    "short_desc": "Offline-first, explainable, AI-assisted cybersecurity platform for constrained teams."
+  },
+  "Gardi-plan": {
+    "icon": "gardi_plan",
+    "tile_bg": "#24543B",
+    "tile_border": "#367A56",
+    "fg_light": "#61E093",
+    "fg_mid": "#38A866",
+    "short_desc": "Offline festival crowd simulation, vector street maps and OR-Tools volunteer scheduling."
+  },
+  "PaisaKavach": {
+    "icon": "paisakavach",
+    "tile_bg": "#7E7226",
+    "tile_border": "#9E9036",
+    "fg_light": "#F2DC5D",
+    "fg_mid": "#C7B243",
+    "short_desc": "Explainable fraud-warning checks, exact-paise money tracing and tamper-evident case records."
+  },
+  "birthwatch": {
+    "icon": "birthwatch",
+    "tile_bg": "#1F4F5C",
+    "tile_border": "#327587",
+    "fg_light": "#66D9EF",
+    "fg_mid": "#3BA6BD",
+    "short_desc": "Plain-language safe link inspector built with Playwright, FastAPI and Docker."
+  },
+  "Apex": {
+    "icon": "apex",
+    "tile_bg": "#4B306A",
+    "tile_border": "#6B4794",
+    "fg_light": "#C792EA",
+    "fg_mid": "#9B66BD",
+    "short_desc": "Python benchmarking and engineering evaluation utilities."
+  },
+  "AirScope-Lab": {
+    "icon": "airscope",
+    "tile_bg": "#1E4B63",
+    "tile_border": "#2E6D8F",
+    "fg_light": "#64C8F2",
+    "fg_mid": "#3B95BA",
+    "short_desc": "Open-source air-quality anomaly screening workbench powered by OpenAQ v3."
+  },
+  "GlucoGuard-T1D": {
+    "icon": "glucoguard",
+    "tile_bg": "#6B2638",
+    "tile_border": "#943A52",
+    "fg_light": "#FF7597",
+    "fg_mid": "#D44D70",
+    "short_desc": "Type 1 diabetes glucose tracker, meal logger and hypo-risk tool for Indian diets."
+  },
+  "netpulse": {
+    "icon": "netpulse",
+    "tile_bg": "#214E47",
+    "tile_border": "#34786D",
+    "fg_light": "#56E3C6",
+    "fg_mid": "#30AD93",
+    "short_desc": "Wi-Fi and LAN diagnostics with root-cause tracing and site survey tools."
+  },
+  "ayushverse": {
+    "icon": "ayushverse",
+    "tile_bg": "#363F5C",
+    "tile_border": "#4D5A82",
+    "fg_light": "#93B4FF",
+    "fg_mid": "#6384D1",
+    "short_desc": "Personal portfolio archive showcasing AI, software and networking work."
+  },
+  "ayushverse_part-2": {
+    "icon": "ayushverse_v2",
+    "tile_bg": "#363F5C",
+    "tile_border": "#4D5A82",
+    "fg_light": "#93B4FF",
+    "fg_mid": "#6384D1",
+    "short_desc": "Dark neon portfolio showcasing AI, web and networking projects."
+  },
+  "SIH_Research_Material": {
+    "icon": "sih_research",
+    "tile_bg": "#594827",
+    "tile_border": "#806839",
+    "fg_light": "#F5CA6E",
+    "fg_mid": "#C99F4A",
+    "short_desc": "SIH26188 fake identity and document screening research material."
+  }
+}
