@@ -1,0 +1,49 @@
+{
+  "username": "SymbioteX01",
+  "nameplate_text": "SYMBIOTEX01",
+  "display_name": "Ayush Amol Navale",
+  "role": "B.Tech IT (AI track) \u00b7 MIT Academy of Engineering",
+  "bio_line_1": "B.Tech IT (AI track) at MIT Academy of Engineering \u00b7 Building",
+  "bio_line_2": "explainable AI, security, network and health-tech systems.",
+  "category": "AI & Security",
+  "location": {
+    "label": "Pune",
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "timezone": "Asia/Kolkata",
+    "weather_enabled": true
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/SymbioteX01"
+    },
+    {
+      "label": "Website",
+      "url": "https://symbiotex01.github.io/ayushverse/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:ayushnavale210@gmail.com"
+    }
+  ],
+  "featured_repos": [
+    "SIGNALKAVACH",
+    "medilens-ai-plus"
+  ],
+  "room": {
+    "logical_width": 320,
+    "logical_height": 136,
+    "scale": 3,
+    "frame_count": 32,
+    "frame_duration_ms": 110,
+    "max_terminal_commits": 10,
+    "max_books": 5,
+    "watermark": "SYMBIOTEX01"
+  },
+  "heatmap": {
+    "weeks": 28,
+    "cell_size": 14,
+    "cell_gap": 4
+  }
+}
