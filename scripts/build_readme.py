@@ -20,8 +20,7 @@ def main() -> None:
     city = cfg.get("location", {}).get("label", "") if cfg.get("location", {}).get("weather_enabled") else ""
     md = build_readme_markdown(cfg, left, right, city=city)
     readme_path = ROOT_DIR / "README.md"
-    readme_path.write_text(md, encoding="utf-8", newline="
-")
+    readme_path.write_text(md, encoding="utf-8", newline="\n")
     preview = build_preview_html(cfg, left, right, ROOT_DIR / "docs" / "preview.html")
     print(f"Wrote {readme_path} and {preview}")
 
