@@ -37,7 +37,7 @@
     "scale": 3,
     "frame_count": 32,
     "frame_duration_ms": 110,
-    "max_terminal_commits": 10,
+    "max_terminal_commits": 16,
     "max_books": 5,
     "watermark": "SYMBIOTEX01"
   },
