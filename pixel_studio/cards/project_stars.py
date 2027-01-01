@@ -6,10 +6,10 @@ from pixel_studio.palette import Palette
 
 STAR_GRID = (
     "..#..",
-    "..#..",
+    ".###.",
     "#####",
     ".###.",
-    ".#.#.",
+    "#...#",
 )
 
 
