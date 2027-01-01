@@ -1,0 +1,72 @@
+{
+  "Python": {
+    "abbr": "Py",
+    "color": "#3572A5",
+    "book_color": "#3572A5",
+    "book_hi": "#5A98CF",
+    "badge_text": "#F4F8FC"
+  },
+  "TypeScript": {
+    "abbr": "TS",
+    "color": "#3178C6",
+    "book_color": "#3178C6",
+    "book_hi": "#5CA0EC",
+    "badge_text": "#F4F8FC"
+  },
+  "JavaScript": {
+    "abbr": "JS",
+    "color": "#F1E05A",
+    "book_color": "#F1E05A",
+    "book_hi": "#FFF18E",
+    "badge_text": "#1A1E24"
+  },
+  "HTML": {
+    "abbr": "HT",
+    "color": "#E34C26",
+    "book_color": "#E34C26",
+    "book_hi": "#F47652",
+    "badge_text": "#FFFFFF"
+  },
+  "CSS": {
+    "abbr": "CS",
+    "color": "#7E57C2",
+    "book_color": "#7E57C2",
+    "book_hi": "#A784E6",
+    "badge_text": "#FFFFFF"
+  },
+  "Dockerfile": {
+    "abbr": "DK",
+    "color": "#384D54",
+    "book_color": "#4E6A75",
+    "book_hi": "#6E8E9B",
+    "badge_text": "#FFFFFF"
+  },
+  "Shell": {
+    "abbr": "SH",
+    "color": "#89E051",
+    "book_color": "#6DC23A",
+    "book_hi": "#9DE870",
+    "badge_text": "#101812"
+  },
+  "PowerShell": {
+    "abbr": "PS",
+    "color": "#2B6CB0",
+    "book_color": "#2B6CB0",
+    "book_hi": "#5090D4",
+    "badge_text": "#FFFFFF"
+  },
+  "PLpgSQL": {
+    "abbr": "SQ",
+    "color": "#336790",
+    "book_color": "#336790",
+    "book_hi": "#5A90BA",
+    "badge_text": "#FFFFFF"
+  },
+  "Default": {
+    "abbr": "CD",
+    "color": "#6B7785",
+    "book_color": "#6B7785",
+    "book_hi": "#8D9AA8",
+    "badge_text": "#FFFFFF"
+  }
+}
