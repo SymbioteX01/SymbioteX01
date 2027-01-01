@@ -30,7 +30,7 @@ def render_activity_card(
             cell=cell,
             gap=gap,
         ),
-        render_activity_stats(snapshot.stats, palette, x=590, y=64),
+        render_activity_stats(snapshot.stats, palette, x=578, y=70),
     ]
     return wrap_svg(
         w,
