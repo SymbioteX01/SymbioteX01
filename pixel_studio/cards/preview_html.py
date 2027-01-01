@@ -85,6 +85,5 @@ def build_preview_html(
 </html>
 """
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html_doc, encoding="utf-8", newline="
-")
+    out_path.write_text(html_doc, encoding="utf-8", newline="\n")
     return out_path
