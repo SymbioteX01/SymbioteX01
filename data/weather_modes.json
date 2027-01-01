@@ -1,0 +1,30 @@
+{
+  "clear_night": {
+    "label": "Clear night",
+    "description": "Deep navy sky with twinkling stars and crescent moon"
+  },
+  "clear_day": {
+    "label": "Clear sky",
+    "description": "Bright blue sky with pixel sun and drifting cloud"
+  },
+  "cloudy": {
+    "label": "Cloudy",
+    "description": "Muted slate sky with layered drifting clouds"
+  },
+  "rain": {
+    "label": "Rain",
+    "description": "Overcast sky with falling pixel raindrops"
+  },
+  "snow": {
+    "label": "Snow",
+    "description": "Icy pale sky with drifting pixel snowflakes"
+  },
+  "fog": {
+    "label": "Fog",
+    "description": "Misty sky with horizontal drifting haze bands"
+  },
+  "storm": {
+    "label": "Thunderstorm",
+    "description": "Dark storm clouds with rain and brief lightning"
+  }
+}
