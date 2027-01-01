@@ -45,7 +45,6 @@ def export_all_cards(
     written: list[Path] = []
     for name, content in files.items():
         target = out_dir / name
-        target.write_text(content, encoding="utf-8", newline="
-")
+        target.write_text(content, encoding="utf-8", newline="\n")
         written.append(target)
     return written
