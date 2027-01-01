@@ -126,26 +126,17 @@ def render_room_frame(
     draw_lamp_glow(buf, palette)
     draw_lamp_shade(buf, palette)
 
-    # Monitor
+    # Monitor base & screen (draw terminal before foreground mug/chair overlap)
     draw_monitor_stand(buf, palette)
     draw_monitor_outer(buf, palette)
     draw_monitor_bezel(buf, palette)
     draw_monitor_screen(buf, palette)
     draw_monitor_scrollbar(buf, palette, frame, total_frames)
 
-    # Desk & mug
+    # Desk base (mug & foreground chair drawn after terminal overlay so they sit in front)
     draw_desk_legs(buf, palette)
     draw_desk_top(buf, palette)
     draw_desk_edge(buf, palette)
-    draw_mug_body(buf, palette)
-    draw_mug_handle(buf, palette)
-    draw_mug_steam(buf, palette, frame)
-
-    # Foreground chair
-    draw_chair_base(buf, palette)
-    draw_chair_stem(buf, palette)
-    draw_chair_seat(buf, palette)
-    draw_chair_back(buf, palette)
 
     # Clock & shelves & language books
     draw_clock_rim(buf, palette)
@@ -168,7 +159,21 @@ def render_room_frame(
     if watermark:
         draw_room_credit(buf, palette, watermark)
 
-    # Scale with crisp nearest-neighbor interpolation, then draw crisp terminal commits
+    # Scale with crisp nearest-neighbor interpolation, draw terminal commits inside screen
     scaled = scale_nearest(buf.to_image(), scale)
     lines = build_terminal_lines(commits)
-    return render_terminal_overlay(scaled, palette, lines, frame, total_frames, scale=scale)
+    with_terminal = render_terminal_overlay(scaled, palette, lines, frame, total_frames, scale=scale)
+
+    # Foreground props overlapping bottom edge of monitor (matching reference Reel!)
+    fg = PixelBuffer(ROOM_W, ROOM_H, fill=(0, 0, 0, 0))
+    draw_mug_body(fg, palette)
+    draw_mug_handle(fg, palette)
+    draw_mug_steam(fg, palette, frame)
+    draw_chair_base(fg, palette)
+    draw_chair_stem(fg, palette)
+    draw_chair_seat(fg, palette)
+    draw_chair_back(fg, palette)
+    fg_scaled = scale_nearest(fg.to_image(), scale)
+    out = with_terminal.convert("RGBA")
+    out.alpha_composite(fg_scaled)
+    return out
