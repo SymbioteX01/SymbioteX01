@@ -22,8 +22,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SymbioteX01/SIGNALKAVACH"><img src="assets/cards/project-left.svg" alt="SIGNALKAVACH — Python" width="49.2%"></a>
-  <a href="https://github.com/SymbioteX01/medilens-ai-plus"><img src="assets/cards/project-right.svg" alt="medilens-ai-plus — TypeScript" width="49.2%"></a>
+  <a href="https://github.com/SymbioteX01/medilens-ai-plus"><img src="assets/cards/project-left.svg" alt="medilens-ai-plus — TypeScript" width="49.2%"></a>
+  <a href="https://github.com/SymbioteX01/AirScope-Lab"><img src="assets/cards/project-right.svg" alt="AirScope-Lab — Python" width="49.2%"></a>
 </p>
 
 <p align="center">
